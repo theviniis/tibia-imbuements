@@ -1,0 +1,843 @@
+{
+  "durationHours": 20,
+  "entries": [
+    {
+      "id": "bash",
+      "name": "Bash",
+      "effects": ["+1 club fighting", "+2 club fighting", "+4 club fighting"],
+      "sprite": "sprites/436ad617811eb1b0f61b2889.png",
+      "items": [
+        {
+          "id": "cyclops-toe",
+          "name": "Cyclops Toe",
+          "quantity": 20,
+          "sprite": "sprites/119b268ab098908646062b69.png"
+        },
+        {
+          "id": "ogre-nose-ring",
+          "name": "Ogre Nose Ring",
+          "quantity": 15,
+          "sprite": "sprites/56d2b4b3929601f06c9ccb32.png"
+        },
+        {
+          "id": "warmaster-s-wristguards",
+          "name": "Warmaster's Wristguards",
+          "quantity": 10,
+          "sprite": "sprites/b11865f1e9ca56abf0edf27f.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "blockade",
+      "name": "Blockade",
+      "effects": ["+1 shielding", "+2 shielding", "+4 shielding"],
+      "sprite": "sprites/8348bf0b04c725284034ce24.png",
+      "items": [
+        {
+          "id": "piece-of-scarab-shell",
+          "name": "Piece of Scarab Shell",
+          "quantity": 20,
+          "sprite": "sprites/9e1757f6f070c2dd56ede605.png"
+        },
+        {
+          "id": "brimstone-shell",
+          "name": "Brimstone Shell",
+          "quantity": 25,
+          "sprite": "sprites/b75a6865d67dd765c7a8b7b1.png"
+        },
+        {
+          "id": "frazzle-skin",
+          "name": "Frazzle Skin",
+          "quantity": 25,
+          "sprite": "sprites/00131f9c1cd6c2610fc80ee5.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "chop",
+      "name": "Chop",
+      "effects": ["+1 axe fighting", "+2 axe fighting", "+4 axe fighting"],
+      "sprite": "sprites/66c0cf6bf0819ed22b5d2bd2.png",
+      "items": [
+        {
+          "id": "orc-tooth",
+          "name": "Orc Tooth",
+          "quantity": 20,
+          "sprite": "sprites/2a943dd80302931e4472f380.png"
+        },
+        {
+          "id": "battle-stone",
+          "name": "Battle Stone",
+          "quantity": 25,
+          "sprite": "sprites/047a4b51cc10204c66ee5d01.png"
+        },
+        {
+          "id": "moohtant-horn",
+          "name": "Moohtant Horn",
+          "quantity": 20,
+          "sprite": "sprites/5e85eb8fc79a3357e7562edb.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "cloud-fabric",
+      "name": "Cloud Fabric",
+      "effects": [
+        "−3% energy damage taken",
+        "−8% energy damage taken",
+        "−15% energy damage taken"
+      ],
+      "sprite": "sprites/71ee6c0c381f8a750cf67389.png",
+      "items": [
+        {
+          "id": "wyvern-talisman",
+          "name": "Wyvern Talisman",
+          "quantity": 20,
+          "sprite": "sprites/ff2629e84529c794b3edf3c7.png"
+        },
+        {
+          "id": "crawler-head-plating",
+          "name": "Crawler Head Plating",
+          "quantity": 15,
+          "sprite": "sprites/383ec6cabc82bbc2fcadad3b.png"
+        },
+        {
+          "id": "wyrm-scale",
+          "name": "Wyrm Scale",
+          "quantity": 10,
+          "sprite": "sprites/40d980f7c33f8cd89872bdb6.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "demon-presence",
+      "name": "Demon Presence",
+      "effects": [
+        "−3% holy damage taken",
+        "−8% holy damage taken",
+        "−15% holy damage taken"
+      ],
+      "sprite": "sprites/33b1cbfc1106128cb0dd2978.png",
+      "items": [
+        {
+          "id": "cultish-robe",
+          "name": "Cultish Robe",
+          "quantity": 25,
+          "sprite": "sprites/9f729d05914c6ac8f50102db.png"
+        },
+        {
+          "id": "cultish-mask",
+          "name": "Cultish Mask",
+          "quantity": 25,
+          "sprite": "sprites/f3246f85981606e890d1214d.png"
+        },
+        {
+          "id": "hellspawn-tail",
+          "name": "Hellspawn Tail",
+          "quantity": 20,
+          "sprite": "sprites/04ced147a3c98a0566a8102e.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "dragon-hide",
+      "name": "Dragon Hide",
+      "effects": [
+        "−3% fire damage taken",
+        "−8% fire damage taken",
+        "−15% fire damage taken"
+      ],
+      "sprite": "sprites/ee98f70512862b3493d3b4c2.png",
+      "items": [
+        {
+          "id": "green-dragon-leather",
+          "name": "Green Dragon Leather",
+          "quantity": 20,
+          "sprite": "sprites/3c9e6325a27f149448315c47.png"
+        },
+        {
+          "id": "blazing-bone",
+          "name": "Blazing Bone",
+          "quantity": 10,
+          "sprite": "sprites/7073636bf84624828dc60e5a.png"
+        },
+        {
+          "id": "draken-sulphur",
+          "name": "Draken Sulphur",
+          "quantity": 5,
+          "sprite": "sprites/3761519aa2ee23914bf0fc8b.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "electrify",
+      "name": "Electrify",
+      "effects": [
+        "10% of physical damage turns to energy",
+        "25% of physical damage turns to energy",
+        "50% of physical damage turns to energy"
+      ],
+      "sprite": "sprites/e7974b459ec4eabe2bf2b333.png",
+      "items": [
+        {
+          "id": "rorc-feather",
+          "name": "Rorc Feather",
+          "quantity": 25,
+          "sprite": "sprites/460b5cb8373abb65b2be2625.png"
+        },
+        {
+          "id": "peacock-feather-fan",
+          "name": "Peacock Feather Fan",
+          "quantity": 5,
+          "sprite": "sprites/7d10825d28edb2ba9a75cc0d.png"
+        },
+        {
+          "id": "energy-vein",
+          "name": "Energy Vein",
+          "quantity": 1,
+          "sprite": "sprites/1ef6621518c7a71ee41fc0ad.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "epiphany",
+      "name": "Epiphany",
+      "effects": ["+1 magic level", "+2 magic level", "+4 magic level"],
+      "sprite": "sprites/6cf9845d8ce5fe09bc2f0391.png",
+      "items": [
+        {
+          "id": "elvish-talisman",
+          "name": "Elvish Talisman",
+          "quantity": 25,
+          "sprite": "sprites/8c6434abcfe8e87a88d259c1.png"
+        },
+        {
+          "id": "broken-shamanic-staff",
+          "name": "Broken Shamanic Staff",
+          "quantity": 15,
+          "sprite": "sprites/16e871405f73ffd968a00301.png"
+        },
+        {
+          "id": "strand-of-medusa-hair",
+          "name": "Strand of Medusa Hair",
+          "quantity": 15,
+          "sprite": "sprites/92c398f47ac1134887849b57.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "featherweight",
+      "name": "Featherweight",
+      "effects": ["+3% capacity", "+8% capacity", "+15% capacity"],
+      "sprite": "sprites/670300ee2b1a4e5cf1b37514.png",
+      "items": [
+        {
+          "id": "fairy-wings",
+          "name": "Fairy Wings",
+          "quantity": 20,
+          "sprite": "sprites/772a587b7a368d17ae2c699b.png"
+        },
+        {
+          "id": "little-bowl-of-myrrh",
+          "name": "Little Bowl of Myrrh",
+          "quantity": 10,
+          "sprite": "sprites/47d29e5f1efd29e0bafbe78b.png"
+        },
+        {
+          "id": "goosebump-leather",
+          "name": "Goosebump Leather",
+          "quantity": 5,
+          "sprite": "sprites/b70d1d7204d6b3a5dc981f7a.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "frost",
+      "name": "Frost",
+      "effects": [
+        "10% of physical damage turns to ice",
+        "25% of physical damage turns to ice",
+        "50% of physical damage turns to ice"
+      ],
+      "sprite": "sprites/740b85cf0cc0836a78d1516a.png",
+      "items": [
+        {
+          "id": "frosty-heart",
+          "name": "Frosty Heart",
+          "quantity": 25,
+          "sprite": "sprites/6d39492c99de70fb8584bbb9.png"
+        },
+        {
+          "id": "seacrest-hair",
+          "name": "Seacrest Hair",
+          "quantity": 10,
+          "sprite": "sprites/b2ee0eafb020e74f7be3d0db.png"
+        },
+        {
+          "id": "polar-bear-paw",
+          "name": "Polar Bear Paw",
+          "quantity": 5,
+          "sprite": "sprites/b852f2e2607e2fe659805e9c.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "lich-shroud",
+      "name": "Lich Shroud",
+      "effects": [
+        "−2% death damage taken",
+        "−5% death damage taken",
+        "−10% death damage taken"
+      ],
+      "sprite": "sprites/4e9f41881f1bc0e885535b24.png",
+      "items": [
+        {
+          "id": "flask-of-embalming-fluid",
+          "name": "Flask of Embalming Fluid",
+          "quantity": 25,
+          "sprite": "sprites/65163244ce54a5a1a2906b71.png"
+        },
+        {
+          "id": "gloom-wolf-fur",
+          "name": "Gloom Wolf Fur",
+          "quantity": 20,
+          "sprite": "sprites/949d7a0019c3a53743d7e263.png"
+        },
+        {
+          "id": "mystical-hourglass",
+          "name": "Mystical Hourglass",
+          "quantity": 5,
+          "sprite": "sprites/a41b81f89f52b820c64043d9.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "precision",
+      "name": "Precision",
+      "effects": [
+        "+1 distance fighting",
+        "+2 distance fighting",
+        "+4 distance fighting"
+      ],
+      "sprite": "sprites/045ed236a276eeb8e5e9e5cc.png",
+      "items": [
+        {
+          "id": "elven-scouting-glass",
+          "name": "Elven Scouting Glass",
+          "quantity": 25,
+          "sprite": "sprites/2a2e874767b60b482fee8d94.png"
+        },
+        {
+          "id": "elven-hoof",
+          "name": "Elven Hoof",
+          "quantity": 20,
+          "sprite": "sprites/9bacf0ac2afd8aceb013f9b9.png"
+        },
+        {
+          "id": "metal-spike",
+          "name": "Metal Spike",
+          "quantity": 10,
+          "sprite": "sprites/4afeff0c564ab9d9903daa43.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "punch",
+      "name": "Punch",
+      "effects": ["+1 fist fighting", "+2 fist fighting", "+4 fist fighting"],
+      "sprite": "sprites/5903b16d0ca1994575ee4a62.png",
+      "items": [
+        {
+          "id": "tarantula-egg",
+          "name": "Tarantula Egg",
+          "quantity": 25,
+          "sprite": "sprites/7efaf218ca9eea3dfcf83307.png"
+        },
+        {
+          "id": "mantassin-tail",
+          "name": "Mantassin Tail",
+          "quantity": 20,
+          "sprite": "sprites/387277b0b29b33739d4b1cf2.png"
+        },
+        {
+          "id": "gold-brocaded-cloth",
+          "name": "Gold-Brocaded Cloth",
+          "quantity": 15,
+          "sprite": "sprites/dc92391a6cc4be1bdee31831.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "quara-scale",
+      "name": "Quara Scale",
+      "effects": [
+        "−3% ice damage taken",
+        "−8% ice damage taken",
+        "−15% ice damage taken"
+      ],
+      "sprite": "sprites/1aa99c0647d30e3b7e0fa480.png",
+      "items": [
+        {
+          "id": "winter-wolf-fur",
+          "name": "Winter Wolf Fur",
+          "quantity": 25,
+          "sprite": "sprites/869e12c765c1c1be12af27a5.png"
+        },
+        {
+          "id": "thick-fur",
+          "name": "Thick Fur",
+          "quantity": 15,
+          "sprite": "sprites/fc036b426216c10e8c06b872.png"
+        },
+        {
+          "id": "deepling-warts",
+          "name": "Deepling Warts",
+          "quantity": 10,
+          "sprite": "sprites/9e42f97c8592ada7577b08c8.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "reap",
+      "name": "Reap",
+      "effects": [
+        "10% of physical damage turns to death",
+        "25% of physical damage turns to death",
+        "50% of physical damage turns to death"
+      ],
+      "sprite": "sprites/75f3965445cbd858fdbf4dbb.png",
+      "items": [
+        {
+          "id": "pile-of-grave-earth",
+          "name": "Pile of Grave Earth",
+          "quantity": 25,
+          "sprite": "sprites/7fa94fd949682879b46db8fb.png"
+        },
+        {
+          "id": "demonic-skeletal-hand",
+          "name": "Demonic Skeletal Hand",
+          "quantity": 20,
+          "sprite": "sprites/7dfa62fa80d8a0211643ee5f.png"
+        },
+        {
+          "id": "petrified-scream",
+          "name": "Petrified Scream",
+          "quantity": 5,
+          "sprite": "sprites/d3d3c9795873dc98ad740644.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "scorch",
+      "name": "Scorch",
+      "effects": [
+        "10% of physical damage turns to fire",
+        "25% of physical damage turns to fire",
+        "50% of physical damage turns to fire"
+      ],
+      "sprite": "sprites/e4a4db882fb28860c1ded1dd.png",
+      "items": [
+        {
+          "id": "fiery-heart",
+          "name": "Fiery Heart",
+          "quantity": 25,
+          "sprite": "sprites/d9410748e39449beb7d2f300.png"
+        },
+        {
+          "id": "green-dragon-scale",
+          "name": "Green Dragon Scale",
+          "quantity": 5,
+          "sprite": "sprites/ad9e00ff931ee3511ed1a247.png"
+        },
+        {
+          "id": "demon-horn",
+          "name": "Demon Horn",
+          "quantity": 5,
+          "sprite": "sprites/8d2693b5f67837faa0f4c68d.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "slash",
+      "name": "Slash",
+      "effects": [
+        "+1 sword fighting",
+        "+2 sword fighting",
+        "+4 sword fighting"
+      ],
+      "sprite": "sprites/e761aaf6e44ac838b6e47bae.png",
+      "items": [
+        {
+          "id": "lion-s-mane",
+          "name": "Lion's Mane",
+          "quantity": 25,
+          "sprite": "sprites/64fca6017a75b781560f6e45.png"
+        },
+        {
+          "id": "mooh-tah-shell",
+          "name": "Mooh'tah Shell",
+          "quantity": 25,
+          "sprite": "sprites/4257e17f8e42da67eb0e78e7.png"
+        },
+        {
+          "id": "war-crystal",
+          "name": "War Crystal",
+          "quantity": 5,
+          "sprite": "sprites/4792c8839620b5af4f999925.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "snake-skin",
+      "name": "Snake Skin",
+      "effects": [
+        "−3% earth damage taken",
+        "−8% earth damage taken",
+        "−15% earth damage taken"
+      ],
+      "sprite": "sprites/6533f8c8e35d5d43fe8c721b.png",
+      "items": [
+        {
+          "id": "piece-of-swampling-wood",
+          "name": "Piece of Swampling Wood",
+          "quantity": 25,
+          "sprite": "sprites/6164a04ddbae5b890b3847af.png"
+        },
+        {
+          "id": "snake-skin",
+          "name": "Snake Skin",
+          "quantity": 20,
+          "sprite": "sprites/e5632187169915c7fbc6ac83.png"
+        },
+        {
+          "id": "brimstone-fangs",
+          "name": "Brimstone Fangs",
+          "quantity": 10,
+          "sprite": "sprites/64b492f56c0faec0fe95ea86.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "strike",
+      "name": "Strike",
+      "effects": [
+        "+5% critical damage, 5% chance",
+        "+15% critical damage, 5% chance",
+        "+40% critical damage, 5% chance"
+      ],
+      "sprite": "sprites/7094db41a69e18e771ff8847.png",
+      "items": [
+        {
+          "id": "protective-charm",
+          "name": "Protective Charm",
+          "quantity": 20,
+          "sprite": "sprites/50b2aaa394a63eadaba3bd67.png"
+        },
+        {
+          "id": "sabretooth",
+          "name": "Sabretooth",
+          "quantity": 25,
+          "sprite": "sprites/69b64587c3151da7220ca77d.png"
+        },
+        {
+          "id": "vexclaw-talon",
+          "name": "Vexclaw Talon",
+          "quantity": 5,
+          "sprite": "sprites/26b45e042c0eac8d1415d195.png"
+        }
+      ],
+      "packages": [
+        {
+          "tokens": 2,
+          "items": [
+            {
+              "id": "protective-charm",
+              "quantity": 20
+            }
+          ]
+        },
+        {
+          "tokens": 4,
+          "items": [
+            {
+              "id": "protective-charm",
+              "quantity": 20
+            },
+            {
+              "id": "sabretooth",
+              "quantity": 25
+            }
+          ]
+        },
+        {
+          "tokens": 6,
+          "items": [
+            {
+              "id": "protective-charm",
+              "quantity": 20
+            },
+            {
+              "id": "sabretooth",
+              "quantity": 25
+            },
+            {
+              "id": "vexclaw-talon",
+              "quantity": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swiftness",
+      "name": "Swiftness",
+      "effects": ["+10 speed", "+15 speed", "+30 speed"],
+      "sprite": "sprites/1d92c1009403cc60aa8b2f61.png",
+      "items": [
+        {
+          "id": "damselfly-wing",
+          "name": "Damselfly Wing",
+          "quantity": 15,
+          "sprite": "sprites/d03f220ee3c8c2872e822539.png"
+        },
+        {
+          "id": "compass",
+          "name": "Compass",
+          "quantity": 25,
+          "sprite": "sprites/cbc08a7dd77e732cfb839a47.png"
+        },
+        {
+          "id": "waspoid-wing",
+          "name": "Waspoid Wing",
+          "quantity": 20,
+          "sprite": "sprites/5c29ad1509fac299ac7c8bc8.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "vampirism",
+      "name": "Vampirism",
+      "effects": [
+        "5% of damage dealt as hit points",
+        "10% of damage dealt as hit points",
+        "25% of damage dealt as hit points"
+      ],
+      "sprite": "sprites/4b24cd414acabe5b50fa6564.png",
+      "items": [
+        {
+          "id": "vampire-teeth",
+          "name": "Vampire Teeth",
+          "quantity": 25,
+          "sprite": "sprites/d7cb8a9d3a14b10aa3b1afe9.png"
+        },
+        {
+          "id": "bloody-pincers",
+          "name": "Bloody Pincers",
+          "quantity": 15,
+          "sprite": "sprites/74ab8b523e7b9a0529ea035f.png"
+        },
+        {
+          "id": "piece-of-dead-brain",
+          "name": "Piece of Dead Brain",
+          "quantity": 5,
+          "sprite": "sprites/39b5c552d1ea7a825c26f09e.png"
+        }
+      ],
+      "packages": [
+        {
+          "tokens": 2,
+          "items": [
+            {
+              "id": "vampire-teeth",
+              "quantity": 25
+            }
+          ]
+        },
+        {
+          "tokens": 4,
+          "items": [
+            {
+              "id": "vampire-teeth",
+              "quantity": 25
+            },
+            {
+              "id": "bloody-pincers",
+              "quantity": 15
+            }
+          ]
+        },
+        {
+          "tokens": 6,
+          "items": [
+            {
+              "id": "vampire-teeth",
+              "quantity": 25
+            },
+            {
+              "id": "bloody-pincers",
+              "quantity": 15
+            },
+            {
+              "id": "piece-of-dead-brain",
+              "quantity": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venom",
+      "name": "Venom",
+      "effects": [
+        "10% of physical damage turns to earth",
+        "25% of physical damage turns to earth",
+        "50% of physical damage turns to earth"
+      ],
+      "sprite": "sprites/2072d48d5e9420405077e519.png",
+      "items": [
+        {
+          "id": "swamp-grass",
+          "name": "Swamp Grass",
+          "quantity": 25,
+          "sprite": "sprites/c702bb9c90e8545c5261e713.png"
+        },
+        {
+          "id": "poisonous-slime",
+          "name": "Poisonous Slime",
+          "quantity": 20,
+          "sprite": "sprites/6934971358cdd5aea7a3fbe7.png"
+        },
+        {
+          "id": "slime-heart",
+          "name": "Slime Heart",
+          "quantity": 2,
+          "sprite": "sprites/0878a4c8eadf6d61b8857c1a.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "vibrancy",
+      "name": "Vibrancy",
+      "effects": [
+        "15% chance to remove paralysis",
+        "25% chance to remove paralysis",
+        "50% chance to remove paralysis"
+      ],
+      "sprite": "sprites/47a9bf46ffbf80f92fd1f160.png",
+      "items": [
+        {
+          "id": "wereboar-hooves",
+          "name": "Wereboar Hooves",
+          "quantity": 20,
+          "sprite": "sprites/a4c4d584308cc28d92f1eb5e.png"
+        },
+        {
+          "id": "crystallized-anger",
+          "name": "Crystallized Anger",
+          "quantity": 15,
+          "sprite": "sprites/36ba11e22b0f6bb57e6825f5.png"
+        },
+        {
+          "id": "quill",
+          "name": "Quill",
+          "quantity": 5,
+          "sprite": "sprites/6b2427c7f416bc45018847d0.png"
+        }
+      ],
+      "packages": []
+    },
+    {
+      "id": "void",
+      "name": "Void",
+      "effects": [
+        "3% of damage dealt as mana",
+        "5% of damage dealt as mana",
+        "8% of damage dealt as mana"
+      ],
+      "sprite": "sprites/db0fe72f39939a3c2a8c38f0.png",
+      "items": [
+        {
+          "id": "rope-belt",
+          "name": "Rope Belt",
+          "quantity": 25,
+          "sprite": "sprites/d17dc218653b49206bec1a42.png"
+        },
+        {
+          "id": "silencer-claws",
+          "name": "Silencer Claws",
+          "quantity": 25,
+          "sprite": "sprites/c60d9a3e5c7e7772eac66b9c.png"
+        },
+        {
+          "id": "some-grimeleech-wings",
+          "name": "Some Grimeleech Wings",
+          "quantity": 5,
+          "sprite": "sprites/14904dfd2067a534d9c1dece.png"
+        }
+      ],
+      "packages": [
+        {
+          "tokens": 2,
+          "items": [
+            {
+              "id": "rope-belt",
+              "quantity": 25
+            }
+          ]
+        },
+        {
+          "tokens": 4,
+          "items": [
+            {
+              "id": "rope-belt",
+              "quantity": 25
+            },
+            {
+              "id": "silencer-claws",
+              "quantity": 25
+            }
+          ]
+        },
+        {
+          "tokens": 6,
+          "items": [
+            {
+              "id": "rope-belt",
+              "quantity": 25
+            },
+            {
+              "id": "silencer-claws",
+              "quantity": 25
+            },
+            {
+              "id": "some-grimeleech-wings",
+              "quantity": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "https://tibia.gg/en/articles/imbuing",
+  "token": "sprites/23eda37fd7c7fb5873911fd7.png"
+}

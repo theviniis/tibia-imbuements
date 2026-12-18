@@ -1,0 +1,77 @@
+import { create } from 'zustand'
+import { readBudget, saveBudget, type Budget, type Order } from './budget'
+
+export const maxOrderQuantity = 999
+
+type BudgetSettings = Pick<Budget, 'tokenPrice' | 'includeApplicationFee'>
+
+type BudgetStore = {
+  budget: Budget
+  setTokenPrice: (tokenPrice: number | null) => void
+  setApplicationFee: (includeApplicationFee: boolean) => void
+  setIngredientPrice: (id: string, price: number | null) => void
+  addOrder: (values: Order & BudgetSettings) => string | void
+  changeOrder: (
+    order: Pick<Order, 'id' | 'tier'>,
+    quantity: number | null,
+  ) => void
+}
+
+export const useBudgetStore = create<BudgetStore>()((set, get) => ({
+  budget: readBudget(),
+  setTokenPrice: (tokenPrice) =>
+    set(({ budget }) => ({ budget: { ...budget, tokenPrice } })),
+  setApplicationFee: (includeApplicationFee) =>
+    set(({ budget }) => ({ budget: { ...budget, includeApplicationFee } })),
+  setIngredientPrice: (id, price) =>
+    set(({ budget }) => {
+      const prices = { ...budget.prices }
+      if (price === null) delete prices[id]
+      else prices[id] = price
+      return { budget: { ...budget, prices } }
+    }),
+  addOrder: ({ id, tier, quantity, tokenPrice, includeApplicationFee }) => {
+    const { budget } = get()
+    const existing = budget.orders.find(
+      (order) => order.id === id && order.tier === tier,
+    )
+    const remaining = maxOrderQuantity - (existing?.quantity ?? 0)
+    if (quantity > remaining) {
+      return remaining === 0
+        ? 'Este imbuement já atingiu o limite de 999 para o nível selecionado.'
+        : `Você ainda pode adicionar ${remaining} para este imbuement e nível.`
+    }
+
+    set({
+      budget: {
+        ...budget,
+        tokenPrice,
+        includeApplicationFee,
+        orders: existing
+          ? budget.orders.map((order) =>
+              order === existing
+                ? { ...order, quantity: order.quantity + quantity }
+                : order,
+            )
+          : [...budget.orders, { id, tier, quantity }],
+      },
+    })
+  },
+  changeOrder: ({ id, tier }, quantity) =>
+    set(({ budget }) => ({
+      budget: {
+        ...budget,
+        orders: budget.orders.flatMap((order) =>
+          order.id === id && order.tier === tier
+            ? quantity === null
+              ? []
+              : [{ ...order, quantity }]
+            : [order],
+        ),
+      },
+    })),
+}))
+
+useBudgetStore.subscribe(({ budget }, previous) => {
+  if (budget !== previous.budget) saveBudget(budget)
+})
