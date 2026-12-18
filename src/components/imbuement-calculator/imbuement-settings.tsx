@@ -59,6 +59,7 @@ export const ImbuementSettings = () => {
       )
       return
     }
+    form.resetField('id')
     form.resetField('quantity')
   })
 

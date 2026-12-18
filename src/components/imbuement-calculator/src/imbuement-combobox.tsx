@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Combobox as ComboboxPrimitive } from '@base-ui/react'
 import { useController, useFormContext } from 'react-hook-form'
+import { useBudgetStore } from '@/budget-store'
 import type {
   ImbuementSettingsInput,
   ImbuementSettingsValues,
@@ -36,18 +37,23 @@ export const ImbuementsCombobox = ({
   const [isSearching, setIsSearching] = useState(false)
   const [query, setQuery] = useState('')
   const { debounce, cancel } = useDebounce()
+  const orders = useBudgetStore((state) => state.budget.orders)
+  const availableItems = useMemo(() => {
+    const addedIds = new Set(orders.map((order) => order.id))
+    return data.filter((item) => !addedIds.has(item.value))
+  }, [data, orders])
   const value = data.find((item) => item.value === field.value) ?? null
   const { contains } = ComboboxPrimitive.useFilter({ value })
   const filteredItems = query
-    ? data.filter((item) => contains(item, query, getLabel))
-    : data
+    ? availableItems.filter((item) => contains(item, query, getLabel))
+    : availableItems
   const errorId = 'imbuement-error'
 
   return (
     <Field data-invalid={fieldState.invalid}>
       <FieldLabel htmlFor="imbuement">Imbuement</FieldLabel>
       <Combobox
-        items={data}
+        items={availableItems}
         filteredItems={filteredItems}
         name={field.name}
         value={value}
