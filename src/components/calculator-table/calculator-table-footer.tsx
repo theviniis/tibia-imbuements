@@ -25,8 +25,11 @@ export function CalculatorTableFooter({
   return (
     <TableFooter>
       {lines.map(({ label, divisor, showTokens }, index) => (
-        <TableRow key={label}>
-          <TableHead colSpan={2} scope="row">
+        <TableRow
+          key={label}
+          className={index === 0 ? 'border-b-0 [&>*]:pb-0' : '[&>*]:pt-0'}
+        >
+          <TableHead colSpan={2} scope="row" className="h-auto py-2">
             {label}
           </TableHead>
           {strategies.map((strategy, index) => {
@@ -43,6 +46,7 @@ export function CalculatorTableFooter({
           })}
           <CostCell
             variant={totals.best === null ? 'default' : 'best'}
+            className={index === 0 ? 'before:bottom-0' : 'before:top-0'}
             joinsAbove={index > 0}
             joinsBelow={index < lines.length - 1}
           >
