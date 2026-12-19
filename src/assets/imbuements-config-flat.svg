@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 89 89" role="img" aria-labelledby="title">
+  <title id="title">Configuração dos Imbuements</title>
+  <rect x="21.2" y="24.4" width="82.8" height="76.1" rx="11"
+        fill="var(--imbuement-icon-background, #707d9b)" stroke="var(--imbuement-icon-border, #262522)" stroke-width="4.4"/>
+  <g stroke="#262522" stroke-width="3.1">
+    <g fill="#b3b6c1">
+      <rect x="30" y="39.5" width="65" height="9" rx="4.5"/>
+      <rect x="30" y="60.5" width="65" height="9" rx="4.5"/>
+      <rect x="30" y="81.5" width="65" height="9" rx="4.5"/>
+    </g>
+    <rect x="66.5" y="34.5" width="16" height="18.5" rx="4.5" fill="#a6bd4a"/>
+    <rect x="46" y="55.8" width="16" height="18.5" rx="4.5" fill="#ffc400"/>
+    <rect x="67.5" y="76.8" width="16" height="18.5" rx="4.5" fill="#e84d37"/>
+  </g>
+</svg>

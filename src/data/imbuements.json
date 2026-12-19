@@ -4,6 +4,7 @@
     {
       "id": "bash",
       "name": "Bash",
+      "category": "skill-boost",
       "effects": ["+1 club fighting", "+2 club fighting", "+4 club fighting"],
       "sprite": "sprites/436ad617811eb1b0f61b2889.png",
       "items": [
@@ -31,6 +32,7 @@
     {
       "id": "blockade",
       "name": "Blockade",
+      "category": "skill-boost",
       "effects": ["+1 shielding", "+2 shielding", "+4 shielding"],
       "sprite": "sprites/8348bf0b04c725284034ce24.png",
       "items": [
@@ -58,6 +60,7 @@
     {
       "id": "chop",
       "name": "Chop",
+      "category": "skill-boost",
       "effects": ["+1 axe fighting", "+2 axe fighting", "+4 axe fighting"],
       "sprite": "sprites/66c0cf6bf0819ed22b5d2bd2.png",
       "items": [
@@ -85,6 +88,7 @@
     {
       "id": "cloud-fabric",
       "name": "Cloud Fabric",
+      "category": "elemental-protection",
       "effects": [
         "−3% energy damage taken",
         "−8% energy damage taken",
@@ -116,6 +120,7 @@
     {
       "id": "demon-presence",
       "name": "Demon Presence",
+      "category": "elemental-protection",
       "effects": [
         "−3% holy damage taken",
         "−8% holy damage taken",
@@ -147,6 +152,7 @@
     {
       "id": "dragon-hide",
       "name": "Dragon Hide",
+      "category": "elemental-protection",
       "effects": [
         "−3% fire damage taken",
         "−8% fire damage taken",
@@ -178,6 +184,7 @@
     {
       "id": "electrify",
       "name": "Electrify",
+      "category": "elemental-damage",
       "effects": [
         "10% of physical damage turns to energy",
         "25% of physical damage turns to energy",
@@ -209,6 +216,7 @@
     {
       "id": "epiphany",
       "name": "Epiphany",
+      "category": "skill-boost",
       "effects": ["+1 magic level", "+2 magic level", "+4 magic level"],
       "sprite": "sprites/6cf9845d8ce5fe09bc2f0391.png",
       "items": [
@@ -236,6 +244,7 @@
     {
       "id": "featherweight",
       "name": "Featherweight",
+      "category": "support",
       "effects": ["+3% capacity", "+8% capacity", "+15% capacity"],
       "sprite": "sprites/670300ee2b1a4e5cf1b37514.png",
       "items": [
@@ -263,6 +272,7 @@
     {
       "id": "frost",
       "name": "Frost",
+      "category": "elemental-damage",
       "effects": [
         "10% of physical damage turns to ice",
         "25% of physical damage turns to ice",
@@ -294,6 +304,7 @@
     {
       "id": "lich-shroud",
       "name": "Lich Shroud",
+      "category": "elemental-protection",
       "effects": [
         "−2% death damage taken",
         "−5% death damage taken",
@@ -325,6 +336,7 @@
     {
       "id": "precision",
       "name": "Precision",
+      "category": "skill-boost",
       "effects": [
         "+1 distance fighting",
         "+2 distance fighting",
@@ -356,6 +368,7 @@
     {
       "id": "punch",
       "name": "Punch",
+      "category": "skill-boost",
       "effects": ["+1 fist fighting", "+2 fist fighting", "+4 fist fighting"],
       "sprite": "sprites/5903b16d0ca1994575ee4a62.png",
       "items": [
@@ -383,6 +396,7 @@
     {
       "id": "quara-scale",
       "name": "Quara Scale",
+      "category": "elemental-protection",
       "effects": [
         "−3% ice damage taken",
         "−8% ice damage taken",
@@ -414,6 +428,7 @@
     {
       "id": "reap",
       "name": "Reap",
+      "category": "elemental-damage",
       "effects": [
         "10% of physical damage turns to death",
         "25% of physical damage turns to death",
@@ -445,6 +460,7 @@
     {
       "id": "scorch",
       "name": "Scorch",
+      "category": "elemental-damage",
       "effects": [
         "10% of physical damage turns to fire",
         "25% of physical damage turns to fire",
@@ -476,6 +492,7 @@
     {
       "id": "slash",
       "name": "Slash",
+      "category": "skill-boost",
       "effects": [
         "+1 sword fighting",
         "+2 sword fighting",
@@ -507,6 +524,7 @@
     {
       "id": "snake-skin",
       "name": "Snake Skin",
+      "category": "elemental-protection",
       "effects": [
         "−3% earth damage taken",
         "−8% earth damage taken",
@@ -538,6 +556,7 @@
     {
       "id": "strike",
       "name": "Strike",
+      "category": "critical",
       "effects": [
         "+5% critical damage, 5% chance",
         "+15% critical damage, 5% chance",
@@ -609,6 +628,7 @@
     {
       "id": "swiftness",
       "name": "Swiftness",
+      "category": "support",
       "effects": ["+10 speed", "+15 speed", "+30 speed"],
       "sprite": "sprites/1d92c1009403cc60aa8b2f61.png",
       "items": [
@@ -636,6 +656,7 @@
     {
       "id": "vampirism",
       "name": "Vampirism",
+      "category": "leech",
       "effects": [
         "5% of damage dealt as hit points",
         "10% of damage dealt as hit points",
@@ -707,6 +728,7 @@
     {
       "id": "venom",
       "name": "Venom",
+      "category": "elemental-damage",
       "effects": [
         "10% of physical damage turns to earth",
         "25% of physical damage turns to earth",
@@ -738,6 +760,7 @@
     {
       "id": "vibrancy",
       "name": "Vibrancy",
+      "category": "support",
       "effects": [
         "15% chance to remove paralysis",
         "25% chance to remove paralysis",
@@ -769,6 +792,7 @@
     {
       "id": "void",
       "name": "Void",
+      "category": "leech",
       "effects": [
         "3% of damage dealt as mana",
         "5% of damage dealt as mana",

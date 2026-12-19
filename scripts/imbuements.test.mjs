@@ -269,6 +269,9 @@ test('the wiki parser extracts tier items, Yana packages and the token from HTML
   const parsed = parseWiki(wikiPage, yanaPage, tokenPage)
   validate(parsed)
   assert.equal(parsed.entries.length, seed.entries.length)
+  for (const entry of parsed.entries) {
+    assert.equal(entry.category, entries.get(entry.id).category, entry.id)
+  }
   const entry = parsed.entries.find(({ id }) => id === 'void')
   assert.equal(entry.items[2].quantity, 5)
   assert.deepEqual(entry.packages[1].items, [
@@ -295,6 +298,22 @@ test('publication preserves the previous catalog on a missing sprite and writes 
     const sprites = join(root, 'sprites')
     await writeFile(output, 'previous')
     const parsed = parseWiki(wikiPage, yanaPage, tokenPage)
+    await assert.rejects(
+      publish(
+        {
+          ...parsed,
+          entries: [
+            { ...parsed.entries[0], category: 'unknown' },
+            ...parsed.entries.slice(1),
+          ],
+        },
+        output,
+        sprites,
+        async () => Buffer.from('not an image'),
+      ),
+      /Categoria inválida/,
+    )
+    assert.equal(await readFile(output, 'utf8'), 'previous')
     await assert.rejects(
       publish(parsed, output, sprites, async () => Buffer.from('not an image')),
       /sprite inválido/,

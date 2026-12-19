@@ -1,5 +1,4 @@
 import { useBudgetStore } from '@/budget-store'
-import settingsIcon from '@/assets/settings.png'
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
 import { Separator } from '../ui/separator'
 import { ImbuementGoldToken } from './src/imbuement-gold-token'
@@ -10,7 +9,6 @@ import { ImbuementQuantity } from './src/imbuement-quantity'
 import { Button } from '../ui/button'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { PlusIcon } from '@hugeicons/core-free-icons'
-
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, FormProvider, useForm } from 'react-hook-form'
 import { Checkbox } from '../ui/checkbox'
@@ -20,6 +18,8 @@ import {
   type ImbuementSettingsInput,
   type ImbuementSettingsValues,
 } from './imbuement-settings-schema'
+import SettingsIcon from '@/assets/imbuements-config-flat.svg?react'
+import { SummaryIcon } from '../imbuement-resume/table-cell'
 
 export const ImbuementSettings = () => {
   const tokenPrice = useBudgetStore((state) => state.budget.tokenPrice)
@@ -69,27 +69,24 @@ export const ImbuementSettings = () => {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <img
-                src={settingsIcon}
-                alt="Descrição da imagem"
-                width={120}
-                height={120}
-                decoding="async"
-                className="block h-auto w-full max-w-8 object-cover"
+              <SummaryIcon
+                size="small"
+                icon={SettingsIcon}
+                background={false}
               />
               <h2>Configurar imbuements</h2>
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <FieldGroup className="flex-row flex-wrap items-start gap-3 *:data-[slot=field]:flex-[1_1_9rem] **:data-[slot=field-label]:min-h-6 **:data-[slot=field-label]:items-center">
+            <FieldGroup className="flex-col items-start gap-3 *:data-[slot=field]:w-full **:data-[slot=field-label]:min-h-6 **:data-[slot=field-label]:items-center sm:flex-row sm:flex-wrap sm:gap-4 sm:*:data-[slot=field]:w-auto sm:*:data-[slot=field]:flex-[1_1_9rem]">
               <ImbuementGoldToken onPriceChange={onTokenPriceChange} />
-              <Separator orientation="vertical" />
+              <Separator orientation="vertical" className="hidden sm:block" />
               <ImbuementsCombobox data={imbuementsData} />
               <ImbuementTierSelector data={tierOptionsData} />
               <ImbuementQuantity />
               <Button
                 type="submit"
-                className="mt-9 h-9.5"
+                className="h-9.5 w-full sm:mt-9 sm:w-auto"
                 disabled={form.formState.isSubmitting}
               >
                 <HugeiconsIcon data-icon="inline-start" icon={PlusIcon} />

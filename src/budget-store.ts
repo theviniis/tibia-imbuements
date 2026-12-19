@@ -1,9 +1,10 @@
 import { create } from 'zustand'
-import { readBudget, saveBudget, type Budget, type Order } from './budget'
+import { readBudget, saveBudget, type Budget, type Order } from './budget.ts'
 
 export const maxOrderQuantity = 999
 
 type BudgetSettings = Pick<Budget, 'tokenPrice' | 'includeApplicationFee'>
+type RemovedOrder = { order: Order; index: number }
 
 type BudgetStore = {
   budget: Budget
@@ -11,10 +12,9 @@ type BudgetStore = {
   setApplicationFee: (includeApplicationFee: boolean) => void
   setIngredientPrice: (id: string, price: number | null) => void
   addOrder: (values: Order & BudgetSettings) => string | void
-  changeOrder: (
-    order: Pick<Order, 'id' | 'tier'>,
-    quantity: number | null,
-  ) => void
+  changeOrder: (order: Pick<Order, 'id' | 'tier'>, quantity: number) => void
+  removeOrder: (order: Pick<Order, 'id' | 'tier'>) => RemovedOrder | undefined
+  restoreOrder: (removed: RemovedOrder) => boolean
 }
 
 export const useBudgetStore = create<BudgetStore>()((set, get) => ({
@@ -61,15 +61,42 @@ export const useBudgetStore = create<BudgetStore>()((set, get) => ({
     set(({ budget }) => ({
       budget: {
         ...budget,
-        orders: budget.orders.flatMap((order) =>
+        orders: budget.orders.map((order) =>
           order.id === id && order.tier === tier
-            ? quantity === null
-              ? []
-              : [{ ...order, quantity }]
-            : [order],
+            ? { ...order, quantity }
+            : order,
         ),
       },
     })),
+  removeOrder: ({ id, tier }) => {
+    const { budget } = get()
+    const index = budget.orders.findIndex(
+      (order) => order.id === id && order.tier === tier,
+    )
+    if (index === -1) return
+    const order = { ...budget.orders[index] }
+    set({
+      budget: {
+        ...budget,
+        orders: budget.orders.filter((_, position) => position !== index),
+      },
+    })
+    return { order, index }
+  },
+  restoreOrder: ({ order, index }) => {
+    const { budget } = get()
+    if (
+      budget.orders.some(
+        (current) => current.id === order.id && current.tier === order.tier,
+      )
+    ) {
+      return false
+    }
+    const orders = [...budget.orders]
+    orders.splice(Math.min(index, orders.length), 0, order)
+    set({ budget: { ...budget, orders } })
+    return true
+  },
 }))
 
 useBudgetStore.subscribe(({ budget }, previous) => {

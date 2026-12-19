@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 89 89" role="img" aria-labelledby="title">
+  <title id="title">Lista de compras da melhor combinação</title>
+  <rect x="21.2" y="24.4" width="82.8" height="76.1" rx="11"
+        fill="var(--imbuement-icon-background, #707d9b)" stroke="var(--imbuement-icon-border, #262522)" stroke-width="4.4"/>
+  <rect x="38.5" y="39" width="45" height="51" rx="7"
+        fill="#e1e3ec" stroke="#262522" stroke-width="3.6"/>
+  <path d="m46 59 4 4 7-8 m-11 19 4 4 7-8" fill="none"
+        stroke="#506f08" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M61 61h16 M61 76h16" stroke="#262522" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="m78.5 32.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9Z"
+        fill="#ffc400" stroke="#262522" stroke-width="2.8" stroke-linejoin="round"/>
+</svg>

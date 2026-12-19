@@ -47,6 +47,7 @@ export const ClipboardButton = ({
         icon={ClipboardCopyIcon}
         data-icon={children ? 'inline-end' : undefined}
         aria-hidden="true"
+        className="text-primary"
       />
     </Button>
   )

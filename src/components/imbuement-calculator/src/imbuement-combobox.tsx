@@ -9,16 +9,35 @@ import type {
 import { imbuementsData, sprite } from '@/lib/utils'
 import {
   Combobox,
+  ComboboxCollection,
   ComboboxContent,
   ComboboxEmpty,
+  ComboboxGroup,
   ComboboxInput,
   ComboboxItem,
+  ComboboxLabel,
   ComboboxList,
 } from '@/components/ui/combobox'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { useDebounce } from '@/hooks/use-debounce'
 
-const getLabel = (item: (typeof imbuementsData)[number]) => item.label
+type ImbuementOption = (typeof imbuementsData)[number]
+type ImbuementGroup = {
+  category: string
+  label: string
+  items: ImbuementOption[]
+}
+
+const categoryLabels = {
+  'elemental-damage': 'Dano elemental',
+  leech: 'Roubo de vida e mana',
+  critical: 'Crítico',
+  'elemental-protection': 'Proteção elemental',
+  'skill-boost': 'Bônus de habilidade',
+  support: 'Suporte',
+}
+
+const getLabel = (item: ImbuementOption) => item.label
 
 export const ImbuementsCombobox = ({
   data,
@@ -38,23 +57,36 @@ export const ImbuementsCombobox = ({
   const [query, setQuery] = useState('')
   const { debounce, cancel } = useDebounce()
   const orders = useBudgetStore((state) => state.budget.orders)
-  const availableItems = useMemo(() => {
+  const availableGroups = useMemo(() => {
     const addedIds = new Set(orders.map((order) => order.id))
-    return data.filter((item) => !addedIds.has(item.value))
+    return Object.entries(categoryLabels)
+      .map(([category, label]) => ({
+        category,
+        label,
+        items: data.filter(
+          (item) => item.category === category && !addedIds.has(item.value),
+        ),
+      }))
+      .filter((group) => group.items.length > 0)
   }, [data, orders])
   const value = data.find((item) => item.value === field.value) ?? null
   const { contains } = ComboboxPrimitive.useFilter({ value })
-  const filteredItems = query
-    ? availableItems.filter((item) => contains(item, query, getLabel))
-    : availableItems
+  const filteredGroups = query
+    ? availableGroups
+        .map((group) => ({
+          ...group,
+          items: group.items.filter((item) => contains(item, query, getLabel)),
+        }))
+        .filter((group) => group.items.length > 0)
+    : availableGroups
   const errorId = 'imbuement-error'
 
   return (
     <Field data-invalid={fieldState.invalid}>
       <FieldLabel htmlFor="imbuement">Imbuement</FieldLabel>
       <Combobox
-        items={availableItems}
-        filteredItems={filteredItems}
+        items={availableGroups}
+        filteredItems={filteredGroups}
         name={field.name}
         value={value}
         itemToStringLabel={getLabel}
@@ -96,18 +128,25 @@ export const ImbuementsCombobox = ({
         <ComboboxContent>
           <ComboboxEmpty>Nenhum imbuement encontrado.</ComboboxEmpty>
           <ComboboxList>
-            {(item: (typeof data)[number]) => (
-              <ComboboxItem key={item.value} value={item}>
-                <img
-                  src={sprite(item.img)}
-                  alt=""
-                  width={120}
-                  height={120}
-                  decoding="async"
-                  className="block h-auto w-full max-w-6 rounded object-cover"
-                />
-                {item.label}
-              </ComboboxItem>
+            {(group: ImbuementGroup) => (
+              <ComboboxGroup key={group.category} items={group.items}>
+                <ComboboxLabel>{group.label}</ComboboxLabel>
+                <ComboboxCollection>
+                  {(item: ImbuementOption) => (
+                    <ComboboxItem key={item.value} value={item}>
+                      <img
+                        src={sprite(item.img)}
+                        alt=""
+                        width={120}
+                        height={120}
+                        decoding="async"
+                        className="block h-auto w-full max-w-6 rounded object-cover"
+                      />
+                      {item.label}
+                    </ComboboxItem>
+                  )}
+                </ComboboxCollection>
+              </ComboboxGroup>
             )}
           </ComboboxList>
         </ComboboxContent>

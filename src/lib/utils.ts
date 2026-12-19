@@ -4,11 +4,14 @@ import catalog from '@/data/imbuements.json'
 
 export const sprite = (path: string) => import.meta.env.BASE_URL + path
 
-export const imbuementsData = catalog.entries.map(({ id, name, sprite }) => ({
-  value: id,
-  label: name,
-  img: sprite,
-}))
+export const imbuementsData = catalog.entries.map(
+  ({ id, name, sprite, category }) => ({
+    value: id,
+    label: name,
+    img: sprite,
+    category,
+  }),
+)
 
 export const tierOptionsData = tiers.map((tier) => ({
   value: tier,

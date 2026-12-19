@@ -12,7 +12,8 @@ import {
 } from '@/components/ui/table'
 import catalog from '@/data/imbuements.json'
 import { format, sprite } from '@/lib/utils'
-import listIcon from '@/assets/list.png'
+import BuyList from '@/assets/imbuements-lista-compras-flat.svg?react'
+import { SummaryIcon } from '../imbuement-resume/table-cell'
 
 type ShoppingItem = NonNullable<
   ReturnType<typeof summarize>['bestItems']
@@ -76,14 +77,7 @@ export function ShoppingList({
     <Card role="region" aria-labelledby={titleId} className="min-w-0">
       <CardHeader className="flex flex-wrap items-center justify-between gap-2">
         <CardTitle className="flex items-center gap-2">
-          <img
-            src={listIcon}
-            alt="Descrição da imagem"
-            width={120}
-            height={120}
-            decoding="async"
-            className="block h-auto w-full max-w-8 object-cover"
-          />
+          <SummaryIcon size="small" icon={BuyList} background={false} />
           <h2 id={titleId}>Lista de compras da melhor combinação</h2>
         </CardTitle>
         {items && (

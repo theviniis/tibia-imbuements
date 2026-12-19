@@ -28,8 +28,7 @@ function NumberFieldGroup({
     <BaseNumberField.Group
       data-slot="number-field-group"
       className={cn(
-        'border-input flex h-9.5 w-full min-w-0 items-center justify-between rounded-lg border bg-transparent transition-colors outline-none',
-        'dark:bg-input/30',
+        'glass-surface border-border/50 bg-muted/20 flex h-9.5 w-full min-w-0 items-center justify-between rounded-lg border transition-colors outline-none',
         'focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-3',
         'data-disabled:bg-input/50 dark:data-disabled:bg-input/80 data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
         'aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 aria-invalid:ring-3',

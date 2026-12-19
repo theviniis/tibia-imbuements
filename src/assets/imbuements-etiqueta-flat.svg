@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 89 89" role="img" aria-labelledby="ticket-title">
+  <title id="ticket-title">Etiqueta de preço</title>
+  <rect x="21.2" y="24.4" width="82.8" height="76.1" rx="11"
+        fill="var(--imbuement-icon-background, #707d9b)" stroke="var(--imbuement-icon-border, #262522)" stroke-width="4.4"/>
+  <path d="M40 37 54 35.5 Q56 35.3 57.5 37 L88 67
+           Q92.5 71.7 87.7 76 L71 90.7 Q65 95.4 60 90
+           L35.5 60.4 Q32.8 57.3 34 53 L36.5 42 Q37.2 38.2 40 37Z"
+        fill="#ffc400" stroke="#262522" stroke-width="4"
+        stroke-linejoin="round"/>
+  <circle cx="46" cy="47.5" r="4.3" fill="var(--imbuement-icon-background, #707d9b)"
+          stroke="#262522" stroke-width="3"/>
+</svg>

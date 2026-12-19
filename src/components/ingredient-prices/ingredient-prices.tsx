@@ -20,7 +20,8 @@ import {
 } from '@/components/ui/table'
 import { useDebounce } from '@/hooks/use-debounce'
 import { format, sprite } from '@/lib/utils'
-import priceIcon from '@/assets/price.png'
+import ItemsPrice from '@/assets/imbuements-precos-ingredientes-flat.svg?react'
+import { SummaryIcon } from '../imbuement-resume/table-cell'
 
 type IngredientGroups = ReturnType<typeof ingredientsByImbuement>
 type Ingredient = IngredientGroups[number]['items'][number]
@@ -152,14 +153,7 @@ export function IngredientPrices({ groups }: { groups: IngredientGroups }) {
       <Card className="xl:max-h-[calc(100dvh-3rem)]">
         <CardHeader className="shrink-0">
           <CardTitle className="flex items-center gap-2">
-            <img
-              src={priceIcon}
-              alt="Descrição da imagem"
-              width={120}
-              height={120}
-              decoding="async"
-              className="block h-auto w-full max-w-8 object-cover"
-            />
+            <SummaryIcon size="small" icon={ItemsPrice} background={false} />
             <h2 id={titleId}>Preços dos ingredientes</h2>
           </CardTitle>
           <Input

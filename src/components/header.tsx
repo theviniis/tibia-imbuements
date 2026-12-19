@@ -1,17 +1,10 @@
 import { ThemeToggle } from './theme-toggle'
-import logo from '@/assets/logo.png'
+import Logo from '@/assets/imbuements-calculadora-flat.svg?react'
 
 export const Header = () => {
   return (
     <header className="flex items-center gap-3">
-      <img
-        src={logo}
-        alt="Descrição da imagem"
-        width={120}
-        height={120}
-        decoding="async"
-        className="block h-auto w-full max-w-12 object-cover"
-      />
+      <Logo className="size-8" />
       <div className="w-full">
         <div className="flex items-center justify-between gap-3">
           <h1>Calculadora de Imbuements</h1>

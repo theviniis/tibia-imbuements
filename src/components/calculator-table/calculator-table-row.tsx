@@ -70,7 +70,7 @@ export function CalculatorTableRow({
   previousWinners?: QuoteRow['winners']
   nextWinners?: QuoteRow['winners']
   onQuantityChange: (quantity: number) => void
-  onRemove: () => void
+  onRemove: (trigger: HTMLButtonElement) => void
 }) {
   const name = row.entry?.name ?? row.id
 
@@ -163,8 +163,9 @@ export function CalculatorTableRow({
           size="icon-sm"
           variant="destructive"
           aria-label={`Remover ${name} ${row.tier}`}
+          aria-haspopup="dialog"
           title="Remover"
-          onClick={onRemove}
+          onClick={(event) => onRemove(event.currentTarget)}
         >
           <HugeiconsIcon icon={Delete02Icon} aria-hidden="true" />
         </Button>

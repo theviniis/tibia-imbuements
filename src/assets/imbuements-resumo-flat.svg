@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 16 93 93" role="img" aria-labelledby="resume-title">
+  <title id="resume-title">Resumo dos Imbuements</title>
+  <rect x="28" y="35" width="69" height="70.5" rx="10"
+        fill="var(--imbuement-icon-background, #4d5362)" stroke="var(--imbuement-icon-border, #262522)" stroke-width="4"/>
+  <rect x="33" y="36" width="59" height="63" rx="7"
+        fill="#d9dbe4" stroke="#262522" stroke-width="3"/>
+  <path d="M46 41q-3.5 0-3.5-3.5v-2.3q0-5.7 6-5.7h5.1V28a9 9 0 0 1 18 0v1.5h5.1q6 0 6 5.7v2.3q0 3.5-3.5 3.5Z"
+        fill="#ffc400" stroke="#262522" stroke-width="3"/>
+  <circle cx="62.6" cy="28" r="3.5" fill="#262522"/>
+  <g fill="#262522" stroke="#262522" stroke-width="2.3">
+    <rect x="40" y="50.5" width="29" height="7.2" rx="3.6"/>
+    <rect x="40" y="68" width="29" height="7.2" rx="3.6"/>
+    <rect x="40" y="85.5" width="29" height="7.2" rx="3.6"/>
+    <circle cx="81" cy="54.1" r="6" fill="#a6bd4a"/>
+    <circle cx="81" cy="71.6" r="6" fill="#ffc400"/>
+    <circle cx="81" cy="89.1" r="6" fill="#e84d37"/>
+  </g>
+</svg>

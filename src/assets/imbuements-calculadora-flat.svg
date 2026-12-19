@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 9 111 111" role="img" aria-labelledby="title">
+  <title id="title">Calculadora com capacete</title>
+  <g stroke="#262522" stroke-width="2.8" stroke-linejoin="round">
+    <path d="M41 37c-4-7-10-3-17-5-7-2-11-6-11-12 5 5 10-4 18-4 7 0 11 4 13 8 1-4 1-7-1-11 8 0 13 6 11 12-1 6-7 9-13 12Z" fill="#cc7176"/>
+    <path d="M32 47c3-9 10-13 17-13 9 0 15 5 17 13 3 0 5 3 5 6v14l-8 6H36l-8-5V53c0-3 1-5 4-6Z" fill="#a7a6ad"/>
+    <path d="M44 38v-2a4.5 4.5 0 0 1 9 0v2Z" fill="#ffc400"/>
+    <path d="M40 46h4v4h-4z M52 46h4v4h-4z" fill="#ffc400" stroke-width="1.8"/>
+    <path d="M40 54h15c3 0 5 3 5 6v3l-4 4H40l-5-4v-3c0-3 2-6 5-6Z" fill="#ffc400"/>
+    <rect x="39" y="57" width="17" height="7" rx="2.8" fill="#262522" stroke="none"/>
+    <path d="M31 78 36 91h3v10c0 2 2 4 4 4h19V75Z" fill="#a7a6ad"/>
+    <rect x="28" y="73" width="35" height="12" rx="5" fill="#efae31"/>
+    <rect x="32" y="76" width="28" height="6" rx="2" fill="#76510e" stroke="none"/>
+    <path d="M40 97h18" fill="none"/>
+    <rect x="58.5" y="57" width="47" height="59" rx="6" fill="var(--imbuement-icon-background, #555e69)" stroke="var(--imbuement-icon-border, #262522)"/>
+    <rect x="64.5" y="63.5" width="35" height="11.4" rx="2.4" fill="#a6bd4a" stroke-width="2.2"/>
+    <g fill="#a7a6ad" stroke-width="1.6">
+      <rect x="64.5" y="80" width="9" height="8" rx="1.5"/>
+      <rect x="77.5" y="80" width="9" height="8" rx="1.5"/>
+      <rect x="90.5" y="80" width="9" height="8" rx="1.5"/>
+      <rect x="64.5" y="91" width="9" height="8" rx="1.5"/>
+      <rect x="77.5" y="91" width="9" height="8" rx="1.5"/>
+      <rect x="90.5" y="91" width="9" height="8" rx="1.5"/>
+      <rect x="64.5" y="102" width="9" height="8" rx="1.5"/>
+      <rect x="77.5" y="102" width="9" height="8" rx="1.5"/>
+      <rect x="90.5" y="102" width="9" height="8" rx="1.5" fill="#e84d37"/>
+    </g>
+  </g>
+</svg>

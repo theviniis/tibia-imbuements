@@ -1,4 +1,9 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
+import ChevronDownIcon from '@hugeicons/core-free-icons/ChevronDownIcon'
+import ChevronUpIcon from '@hugeicons/core-free-icons/ChevronUpIcon'
+import ChevronsLeftRightIcon from '@hugeicons/core-free-icons/ChevronsLeftRightIcon'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
@@ -13,9 +18,51 @@ import { strategies, type QuoteRow, type summarize } from '@/budget'
 import { useBudgetStore } from '@/budget-store'
 import { CalculatorTableFooter } from './calculator-table-footer'
 import { CalculatorTableRow } from './calculator-table-row'
-import balanceIcon from '@/assets/balance.png'
+import { ConfirmRemovalDialog } from './confirm-removal-dialog'
+import BalanceIcon from '@/assets/imbuements-comparacao-custos-flat.svg?react'
+import { SummaryIcon } from '../imbuement-resume/table-cell'
 
 const ordersPerPage = 8
+const undoDuration = 8000
+
+const sortableColumns = [
+  {
+    id: 'quantity',
+    label: 'Quantidade',
+    className: 'text-center',
+    value: (row: QuoteRow) => row.quantity,
+  },
+  {
+    id: 'imbuement',
+    label: 'Imbuement',
+    className: 'w-1/5',
+    value: (row: QuoteRow) => row.entry?.name ?? row.id,
+  },
+  ...strategies.map((strategy) => ({
+    id: strategy,
+    label: strategy ? `${strategy} GT` : 'Itens (gp)',
+    className: 'text-center',
+    value: (row: QuoteRow) => {
+      const cost = row.quotes.find((quote) => quote.strategy === strategy)?.cost
+      return cost?.status === 'ready' ? cost.amount : null
+    },
+  })),
+  {
+    id: 'cheapest',
+    label: 'Melhor combinação',
+    className: 'text-right',
+    value: (row: QuoteRow) => row.cheapest,
+  },
+] as const
+
+type Sort = {
+  column: (typeof sortableColumns)[number]['id']
+  direction: 'ascending' | 'descending'
+}
+
+type RemovalTarget = Pick<QuoteRow, 'id' | 'tier'> & { name: string }
+
+const nameCollator = new Intl.Collator('pt-BR', { sensitivity: 'base' })
 
 export function CalculatorTable({
   rows,
@@ -26,13 +73,37 @@ export function CalculatorTable({
 }) {
   const titleId = useId()
   const [page, setPage] = useState(0)
+  const [sort, setSort] = useState<Sort | null>(null)
+  const [pendingRemoval, setPendingRemoval] = useState<RemovalTarget | null>(
+    null,
+  )
+  const removalTrigger = useRef<HTMLButtonElement>(null)
+  const tableContainer = useRef<HTMLDivElement>(null)
   const changeOrder = useBudgetStore((state) => state.changeOrder)
+  const removeOrder = useBudgetStore((state) => state.removeOrder)
+  const restoreOrder = useBudgetStore((state) => state.restoreOrder)
   const pageCount = Math.max(1, Math.ceil(rows.length / ordersPerPage))
   const currentPage = Math.min(page, pageCount - 1)
 
   if (page !== currentPage) setPage(currentPage)
 
-  const visibleRows = rows.slice(
+  const sortValue = sortableColumns.find(({ id }) => id === sort?.column)?.value
+  const orderedRows =
+    sort && sortValue
+      ? rows.toSorted((first, second) => {
+          const a = sortValue(first)
+          const b = sortValue(second)
+          if (a === null) return b === null ? 0 : 1
+          if (b === null) return -1
+
+          const comparison =
+            typeof a === 'number' && typeof b === 'number'
+              ? a - b
+              : nameCollator.compare(String(a), String(b))
+          return sort.direction === 'ascending' ? comparison : -comparison
+        })
+      : rows
+  const visibleRows = orderedRows.slice(
     currentPage * ordersPerPage,
     (currentPage + 1) * ordersPerPage,
   )
@@ -42,18 +113,34 @@ export function CalculatorTable({
     ),
   )
 
+  function confirmRemoval() {
+    if (!pendingRemoval) return
+    const removed = removeOrder(pendingRemoval)
+    removalTrigger.current = null
+    setPendingRemoval(null)
+    if (!removed) return
+
+    toast('Imbuement excluído', {
+      description: `${pendingRemoval.name} ${pendingRemoval.tier}`,
+      duration: undoDuration,
+      action: {
+        label: 'Reverter',
+        onClick: () => {
+          if (!restoreOrder(removed)) {
+            toast.warning(
+              'Este imbuement e nível já foram adicionados. A reversão não foi aplicada.',
+            )
+          }
+        },
+      },
+    })
+  }
+
   return (
     <Card role="region" aria-labelledby={titleId} className="min-w-0">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <img
-            src={balanceIcon}
-            alt="Descrição da imagem"
-            width={120}
-            height={120}
-            decoding="async"
-            className="block h-auto w-full max-w-8 object-cover"
-          />
+          <SummaryIcon size="small" icon={BalanceIcon} background={false} />
           <h2 id={titleId}>Comparação de custos</h2>
         </CardTitle>
       </CardHeader>
@@ -66,6 +153,7 @@ export function CalculatorTable({
         <Table
           className="min-w-[48rem] [&_td]:px-3 [&_td]:py-3 [&_th]:px-3"
           containerProps={{
+            ref: tableContainer,
             className: 'border-input rounded-lg border',
             tabIndex: 0,
             role: 'region',
@@ -74,20 +162,52 @@ export function CalculatorTable({
         >
           <TableHeader className="bg-muted/50">
             <TableRow>
-              <TableHead scope="col" className="text-center">
-                Quantidade
-              </TableHead>
-              <TableHead scope="col" className="w-1/5">
-                Imbuement
-              </TableHead>
-              {strategies.map((strategy) => (
-                <TableHead key={strategy} scope="col" className="text-center">
-                  {strategy ? `${strategy} GT` : 'Itens (gp)'}
-                </TableHead>
-              ))}
-              <TableHead scope="col" className="text-right">
-                Melhor combinação
-              </TableHead>
+              {sortableColumns.map(({ id, label, className }) => {
+                const direction =
+                  sort?.column === id ? sort.direction : undefined
+
+                return (
+                  <TableHead
+                    key={id}
+                    scope="col"
+                    className={className}
+                    aria-sort={direction}
+                  >
+                    <button
+                      type="button"
+                      className="hover:text-primary focus-visible:ring-ring inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-sm focus-visible:ring-2 focus-visible:outline-none"
+                      onClick={() => {
+                        setSort({
+                          column: id,
+                          direction:
+                            direction === 'ascending'
+                              ? 'descending'
+                              : 'ascending',
+                        })
+                        setPage(0)
+                      }}
+                    >
+                      {label}
+                      <HugeiconsIcon
+                        aria-hidden="true"
+                        size={16}
+                        className={
+                          direction
+                            ? 'shrink-0'
+                            : 'text-muted-foreground shrink-0 rotate-90'
+                        }
+                        icon={
+                          direction === 'ascending'
+                            ? ChevronUpIcon
+                            : direction === 'descending'
+                              ? ChevronDownIcon
+                              : ChevronsLeftRightIcon
+                        }
+                      />
+                    </button>
+                  </TableHead>
+                )
+              })}
               <TableHead scope="col" className="text-center">
                 Ações
               </TableHead>
@@ -101,7 +221,14 @@ export function CalculatorTable({
                 previousWinners={visibleRows[index - 1]?.winners}
                 nextWinners={visibleRows[index + 1]?.winners}
                 onQuantityChange={(quantity) => changeOrder(row, quantity)}
-                onRemove={() => changeOrder(row, null)}
+                onRemove={(trigger) => {
+                  removalTrigger.current = trigger
+                  setPendingRemoval({
+                    id: row.id,
+                    tier: row.tier,
+                    name: row.entry?.name ?? row.id,
+                  })
+                }}
               />
             ))}
             {rows.length === 0 && (
@@ -151,6 +278,20 @@ export function CalculatorTable({
           </nav>
         )}
       </CardContent>
+      <ConfirmRemovalDialog
+        name={
+          pendingRemoval
+            ? `${pendingRemoval.name} ${pendingRemoval.tier}`
+            : null
+        }
+        onCancel={() => setPendingRemoval(null)}
+        onConfirm={confirmRemoval}
+        finalFocus={() =>
+          removalTrigger.current?.isConnected
+            ? removalTrigger.current
+            : tableContainer.current
+        }
+      />
     </Card>
   )
 }

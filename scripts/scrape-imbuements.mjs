@@ -12,6 +12,36 @@ export const exchangeNames = ['strike', 'vampirism', 'void']
 const costs = [2, 4, 6]
 const tokenPage = new URL('Gold_Token', wiki).href
 
+// The TibiaWiki recipes use the same imbuement IDs as the TibiaGG table.
+const categoryIds = {
+  'elemental-damage': ['electrify', 'frost', 'reap', 'scorch', 'venom'],
+  leech: ['vampirism', 'void'],
+  critical: ['strike'],
+  'elemental-protection': [
+    'cloud-fabric',
+    'demon-presence',
+    'dragon-hide',
+    'lich-shroud',
+    'quara-scale',
+    'snake-skin',
+  ],
+  'skill-boost': [
+    'bash',
+    'blockade',
+    'chop',
+    'epiphany',
+    'precision',
+    'punch',
+    'slash',
+  ],
+  support: ['featherweight', 'swiftness', 'vibrancy'],
+}
+const wikiCategories = new Map(
+  Object.entries(categoryIds).flatMap(([category, ids]) =>
+    ids.map((id) => [id, category]),
+  ),
+)
+
 const clean = (text) => text.replace(/\s+/g, ' ').trim()
 const itemName = (text) => clean(text).replace(/ \(Item\)$/i, '')
 const slug = (text) =>
@@ -88,9 +118,11 @@ export function parseWiki(imbuementsHtml, yanaHtml, tokenHtml) {
         .filter((_, icon) => /imbuement/i.test($(icon).attr('src') || ''))
         .first()
       const icon = imbuementIcon.length ? imbuementIcon : icons.last()
+      const id = slug(name)
       entries.push({
-        id: slug(name),
+        id,
         name: clean(name),
+        category: wikiCategories.get(id),
         effects: Array(3).fill(effect || ''),
         sprite: image($, icon, base),
         items: recipe($, cells, cells.length - 6, base),
@@ -200,6 +232,7 @@ function parseTibiaGG(html, tokenHtml) {
       return {
         id,
         name,
+        category: slug(cells.eq(1).text()),
         effects: cells
           .slice(2, 5)
           .map((_, cell) => clean($(cell).text()))
@@ -238,6 +271,10 @@ export function validate(catalog) {
       'Imbuement inválido ou duplicado: ' + entry.name,
     )
     ids.add(entry.id)
+    check(
+      Object.hasOwn(categoryIds, entry.category),
+      'Categoria inválida ou ausente: ' + entry.name,
+    )
     check(
       entry.items.length === 3 &&
         new Set(entry.items.map((item) => item.id)).size === 3,

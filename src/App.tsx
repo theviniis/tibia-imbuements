@@ -15,7 +15,8 @@ import {
 import { Header } from './components/header'
 import { ImbuementSettings } from './components/imbuement-calculator/imbuement-settings'
 import { useBudgetStore } from './budget-store'
-import { Toaster } from 'sonner'
+import { TooltipProvider } from './components/ui/tooltip'
+import { Toaster } from './components/ui/sonner'
 
 const entries = new Map<string, Imbuement>(
   catalog.entries.map((entry) => [entry.id, entry]),
@@ -36,32 +37,41 @@ export default function App() {
 
   return (
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-      <main className="min-h-dvh px-4 py-3 sm:py-6">
-        <div className="mx-auto flex max-w-384 flex-col gap-3 sm:gap-4">
-          <Header />
-          <ImbuementSettings />
-          {!!rows.length && (
-            <ImbuementResume totals={totals} applicationFee={applicationFee} />
-          )}
-          <div
-            className={
-              ingredientGroups.length
-                ? 'grid items-start gap-3 sm:gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]'
-                : 'grid min-w-0'
-            }
-          >
-            <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
-              <CalculatorTable rows={rows} totals={totals} />
-
-              {!!rows.length && <ShoppingList totals={totals} />}
-            </div>
-            {!!ingredientGroups.length && (
-              <IngredientPrices groups={ingredientGroups} />
+      <TooltipProvider>
+        <main className="min-h-dvh px-4 py-3 sm:py-6">
+          <div className="mx-auto flex max-w-384 flex-col gap-3 sm:gap-4">
+            <Header />
+            <ImbuementSettings />
+            {!!rows.length && (
+              <ImbuementResume
+                totals={totals}
+                applicationFee={applicationFee}
+              />
             )}
+            <div
+              className={
+                ingredientGroups.length
+                  ? 'grid items-start gap-3 sm:gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]'
+                  : 'grid min-w-0'
+              }
+            >
+              <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
+                <CalculatorTable rows={rows} totals={totals} />
+
+                {!!rows.length && <ShoppingList totals={totals} />}
+              </div>
+              {!!ingredientGroups.length && (
+                <IngredientPrices groups={ingredientGroups} />
+              )}
+            </div>
           </div>
-        </div>
-      </main>
-      <Toaster />
+        </main>
+        <Toaster
+          expand
+          visibleToasts={Number.POSITIVE_INFINITY}
+          containerAriaLabel="Notificações"
+        />
+      </TooltipProvider>
     </ThemeProvider>
   )
 }
