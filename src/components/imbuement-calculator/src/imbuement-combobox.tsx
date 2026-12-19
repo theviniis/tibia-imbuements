@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Combobox as ComboboxPrimitive } from '@base-ui/react'
 import { useController, useFormContext } from 'react-hook-form'
 import { useBudgetStore } from '@/budget-store'
+import { remainingQuantity } from '@/imbuement-limits'
 import type {
   ImbuementSettingsInput,
   ImbuementSettingsValues,
@@ -58,13 +59,14 @@ export const ImbuementsCombobox = ({
   const { debounce, cancel } = useDebounce()
   const orders = useBudgetStore((state) => state.budget.orders)
   const availableGroups = useMemo(() => {
-    const addedIds = new Set(orders.map((order) => order.id))
     return Object.entries(categoryLabels)
       .map(([category, label]) => ({
         category,
         label,
         items: data.filter(
-          (item) => item.category === category && !addedIds.has(item.value),
+          (item) =>
+            item.category === category &&
+            remainingQuantity(orders, item.value) > 0,
         ),
       }))
       .filter((group) => group.items.length > 0)

@@ -61,7 +61,7 @@ test('rejects malformed and incompatible backups without returning partial data'
     { version: 2 },
     { tokenPrice: -1 },
     { includeApplicationFee: 'false' },
-    { prices: { 'rope-belt': 1_000_000_001 } },
+    { prices: { 'rope-belt': 1_000_000_000_000 } },
     { prices: [] },
     { orders: [{ ...voidOrder, quantity: 1000 }] },
     { orders: [{ ...voidOrder, tier: 'Invalid' }] },

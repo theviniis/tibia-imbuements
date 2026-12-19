@@ -20,7 +20,7 @@ after(() => {
 })
 
 const { useBudgetStore } = await import('../src/budget-store.ts')
-const first = { id: 'void', tier: 'Basic', quantity: 3 }
+const first = { id: 'void', tier: 'Basic', quantity: 1 }
 const second = { id: 'power', tier: 'Intricate', quantity: 2 }
 const third = { id: 'vampirism', tier: 'Powerful', quantity: 1 }
 const storageKey = 'tibia-imbuements-budget-v1'
@@ -60,14 +60,14 @@ test('independent undos preserve intervening changes', () => {
     useBudgetStore.getState()
   const removedFirst = removeOrder(first)
   const removedSecond = removeOrder(second)
-  changeOrder(third, 9)
+  changeOrder(third, 2)
   setTokenPrice(123)
   assert.equal(restoreOrder(removedSecond), true)
   assert.equal(restoreOrder(removedFirst), true)
   assert.deepEqual(useBudgetStore.getState().budget.orders, [
     first,
     second,
-    { ...third, quantity: 9 },
+    { ...third, quantity: 2 },
   ])
   assert.equal(useBudgetStore.getState().budget.tokenPrice, 123)
   assert.equal(JSON.parse(storage.get(storageKey)).tokenPrice, 123)
@@ -89,7 +89,7 @@ test('undo keeps a readmitted order unchanged and reports the conflict', () => {
   assert.deepEqual(current.orders, [{ ...first, quantity: 2 }])
 })
 
-test('tiers are independent and restoration tolerates a shorter list', () => {
+test('restoration tolerates a shorter list with another tier present', () => {
   const otherTier = { ...first, tier: 'Powerful' }
   resetOrders([second, third, first, otherTier])
   const { removeOrder, restoreOrder } = useBudgetStore.getState()

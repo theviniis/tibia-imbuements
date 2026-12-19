@@ -1,4 +1,7 @@
-import { useController, useFormContext } from 'react-hook-form'
+import { useEffect } from 'react'
+import { useController, useFormContext, useWatch } from 'react-hook-form'
+import { useBudgetStore } from '@/budget-store'
+import { remainingQuantity } from '@/imbuement-limits'
 import type {
   ImbuementSettingsInput,
   ImbuementSettingsValues,
@@ -13,15 +16,27 @@ import {
 } from '@/components/ui/number-field'
 
 export const ImbuementQuantity = () => {
-  const { control } = useFormContext<
+  const { control, setValue } = useFormContext<
     ImbuementSettingsInput,
     unknown,
     ImbuementSettingsValues
   >()
+  const id = useWatch({ control, name: 'id' })
+  const orders = useBudgetStore((state) => state.budget.orders)
+  const available = id ? remainingQuantity(orders, id) : 2
   const {
     field: { ref: inputRef, ...field },
     fieldState,
   } = useController({ control, name: 'quantity' })
+  useEffect(() => {
+    if (
+      available > 0 &&
+      typeof field.value === 'number' &&
+      field.value > available
+    ) {
+      setValue('quantity', available, { shouldValidate: true })
+    }
+  }, [available, field.value, setValue])
   const errorId = 'quantity-error'
 
   return (
@@ -33,7 +48,8 @@ export const ImbuementQuantity = () => {
         value={field.value}
         onValueChange={field.onChange}
         min={1}
-        max={999}
+        max={Math.max(1, available)}
+        disabled={Boolean(id) && available === 0}
         className="max-w-28"
       >
         <NumberFieldGroup>
@@ -47,6 +63,11 @@ export const ImbuementQuantity = () => {
           <NumberFieldIncrement aria-label="Aumentar quantidade" />
         </NumberFieldGroup>
       </NumberField>
+      {id && (
+        <span className="text-muted-foreground text-xs">
+          Disponível: {available}
+        </span>
+      )}
       <FieldError id={errorId} errors={[fieldState.error]} />
     </Field>
   )

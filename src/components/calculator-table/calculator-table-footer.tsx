@@ -18,7 +18,7 @@ export function CalculatorTableFooter({
   hasTokenOption: boolean
 }) {
   const lines = [
-    { label: 'Total', divisor: 1, showTokens: true },
+    { label: 'Total', divisor: 1, showTokens: false },
     { label: 'Total/h', divisor: catalog.durationHours, showTokens: false },
   ]
 

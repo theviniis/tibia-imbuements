@@ -23,11 +23,11 @@ export function ConfirmRemovalDialog({
       }}
     >
       <AlertDialog.Portal>
-        <AlertDialog.Backdrop className="fixed inset-0 z-50 bg-black/55" />
+        <AlertDialog.Backdrop className="fixed inset-0 z-50 bg-black/35 backdrop-blur-[2px]" />
         <AlertDialog.Popup
           initialFocus={cancelRef}
           finalFocus={finalFocus}
-          className="glass-popup bg-popover text-popover-foreground border-border fixed top-1/2 left-1/2 z-50 grid w-[calc(100%_-_2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border p-5 shadow-xl outline-none"
+          className="glass-popup bg-muted/55 text-foreground border-border/60 fixed top-1/2 left-1/2 z-50 grid w-[calc(100%_-_2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border p-5 shadow-xl outline-none"
         >
           <div className="grid gap-2">
             <AlertDialog.Title className="text-lg font-semibold">
