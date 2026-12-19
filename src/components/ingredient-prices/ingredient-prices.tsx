@@ -19,6 +19,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { useDebounce } from '@/hooks/use-debounce'
+import { filterIngredientGroups } from '@/ingredient-search'
 import { format, sprite } from '@/lib/utils'
 import ItemsPrice from '@/assets/imbuements-precos-ingredientes-flat.svg?react'
 import { SummaryIcon } from '../imbuement-resume/table-cell'
@@ -141,12 +142,7 @@ export function IngredientPrices({ groups }: { groups: IngredientGroups }) {
   const [query, setQuery] = useState('')
   const [term, setTerm] = useState('')
   const { debounce } = useDebounce()
-  const filteredGroups = groups
-    .map(({ entry, items }) => ({
-      entry,
-      items: items.filter(({ name }) => name.toLowerCase().includes(term)),
-    }))
-    .filter(({ items }) => items.length > 0)
+  const filteredGroups = filterIngredientGroups(groups, term)
 
   return (
     <aside aria-labelledby={titleId} className="min-w-0 xl:sticky xl:top-6">
@@ -158,13 +154,13 @@ export function IngredientPrices({ groups }: { groups: IngredientGroups }) {
           </CardTitle>
           <Input
             type="search"
-            aria-label="Buscar ingrediente"
-            placeholder="Buscar ingrediente"
+            aria-label="Buscar ingrediente ou imbuement"
+            placeholder="Buscar ingrediente ou imbuement"
             value={query}
             onChange={(event) => {
               const value = event.currentTarget.value
               setQuery(value)
-              debounce(() => setTerm(value.trim().toLowerCase()))
+              debounce(() => setTerm(value))
             }}
           />
         </CardHeader>
