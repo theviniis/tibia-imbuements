@@ -67,10 +67,4 @@ const Value = ({
   <dd className={cn(valueVariants({ variant }), className)} {...props} />
 )
 
-const Description = ({ className, ...props }: ComponentProps<'dd'>) => {
-  return (
-    <dd className={cn('text-muted-foreground text-sm', className)} {...props} />
-  )
-}
-
-export { Cell, Label, Value, Description, SummaryIcon }
+export { Cell, Label, Value, SummaryIcon }
