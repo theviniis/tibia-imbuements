@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 89 89" role="img" aria-label="Custo total">
+  <rect x="21.2" y="24.4" width="82.8" height="76.1" rx="11"
+        fill="var(--imbuement-icon-background, #707d9b)"
+        stroke="var(--imbuement-icon-border, #262522)" stroke-width="4.4"/>
+  <g stroke="#262522" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M59 43v35c0 4.5 8 8 17.5 8S94 82.5 94 78V43Z" fill="#ffc400"/>
+    <path d="M59 54c0 4.5 8 8 17.5 8S94 58.5 94 54M59 65c0 4.5 8 8 17.5 8S94 69.5 94 65" fill="none"/>
+    <ellipse cx="76.5" cy="43" rx="17.5" ry="8" fill="#ffdd64"/>
+    <path d="M31 65v18c0 4.4 7.4 8 16.5 8S64 87.4 64 83V65Z" fill="#ffc400"/>
+    <path d="M31 74c0 4.4 7.4 8 16.5 8S64 78.4 64 74" fill="none"/>
+    <ellipse cx="47.5" cy="65" rx="16.5" ry="8" fill="#ffdd64"/>
+  </g>
+</svg>

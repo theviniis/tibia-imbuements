@@ -5,7 +5,9 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
   NumberField,
+  NumberFieldDecrement,
   NumberFieldGroup,
+  NumberFieldIncrement,
   NumberFieldInput,
 } from '@/components/ui/number-field'
 import { TableCell, TableRow } from '@/components/ui/table'
@@ -24,11 +26,11 @@ function isValidQuantity(quantity: number | null): quantity is number {
 }
 
 function OrderQuantity({
-  label,
+  itemLabel,
   value,
   onChange,
 }: {
-  label: string
+  itemLabel: string
   value: number
   onChange: (value: number) => void
 }) {
@@ -39,7 +41,7 @@ function OrderQuantity({
     <NumberField
       key={resetCount}
       id={id}
-      className="mx-auto w-20"
+      className="mx-auto w-28"
       min={1}
       max={maxOrderQuantity}
       locale="en-US"
@@ -53,7 +55,9 @@ function OrderQuantity({
       }}
     >
       <NumberFieldGroup>
-        <NumberFieldInput aria-label={label} />
+        <NumberFieldDecrement aria-label={`Diminuir quantidade de ${itemLabel}`} />
+        <NumberFieldInput aria-label={`Quantidade de ${itemLabel}`} />
+        <NumberFieldIncrement aria-label={`Aumentar quantidade de ${itemLabel}`} />
       </NumberFieldGroup>
     </NumberField>
   )
@@ -78,7 +82,7 @@ export function CalculatorTableRow({
     <TableRow>
       <TableCell>
         <OrderQuantity
-          label={`Quantidade de ${name} ${row.tier}`}
+          itemLabel={`${name} ${row.tier}`}
           value={row.quantity}
           onChange={onQuantityChange}
         />

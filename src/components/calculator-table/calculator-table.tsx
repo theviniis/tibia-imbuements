@@ -82,6 +82,7 @@ export function CalculatorTable({
   const changeOrder = useBudgetStore((state) => state.changeOrder)
   const removeOrder = useBudgetStore((state) => state.removeOrder)
   const restoreOrder = useBudgetStore((state) => state.restoreOrder)
+  const totalQuantity = rows.reduce((sum, row) => sum + row.quantity, 0)
   const pageCount = Math.max(1, Math.ceil(rows.length / ordersPerPage))
   const currentPage = Math.min(page, pageCount - 1)
 
@@ -256,6 +257,7 @@ export function CalculatorTable({
           {rows.length > 0 && (
             <CalculatorTableFooter
               totals={totals}
+              totalQuantity={totalQuantity}
               hasTokenOption={hasTokenOption}
             />
           )}

@@ -12,9 +12,11 @@ import { CostCell } from './cost-cell'
 
 export function CalculatorTableFooter({
   totals,
+  totalQuantity,
   hasTokenOption,
 }: {
   totals: ReturnType<typeof summarize>
+  totalQuantity: number
   hasTokenOption: boolean
 }) {
   const lines = [
@@ -31,6 +33,12 @@ export function CalculatorTableFooter({
         >
           <TableHead colSpan={2} scope="row" className="h-auto py-2">
             {label}
+            {index === 0 && (
+              <span className="text-muted-foreground ml-2 tabular-nums">
+                ({format.format(totalQuantity)}{' '}
+                {totalQuantity === 1 ? 'imbuement' : 'imbuements'})
+              </span>
+            )}
           </TableHead>
           {strategies.map((strategy, index) => {
             const amount = totals.amounts[index]

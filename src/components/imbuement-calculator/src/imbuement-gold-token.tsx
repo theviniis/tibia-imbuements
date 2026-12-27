@@ -11,9 +11,9 @@ import {
   NumberFieldGroup,
   NumberFieldInput,
 } from '@/components/ui/number-field'
-import { sprite } from '@/lib/utils'
 import { useDebounce } from '@/hooks/use-debounce'
-import catalog from '@/data/imbuements.json'
+import GoldTokensIcon from '@/assets/imbuements-gold-tokens-flat.svg?react'
+import { SummaryIcon } from '@/components/imbuement-resume/table-cell'
 
 type NumberInputProps = ComponentProps<typeof NumberFieldInput>
 
@@ -83,13 +83,7 @@ export const ImbuementGoldToken = ({
   return (
     <Field data-invalid={fieldState.invalid}>
       <FieldLabel htmlFor="gt-price">
-        <img
-          src={sprite(catalog.token)}
-          alt="Imagem do Gold Token"
-          width={24}
-          height={24}
-          className="shrink-0"
-        />
+        <SummaryIcon size="small" icon={GoldTokensIcon} background={false} />
         <span>Preço do Gold Token</span>
       </FieldLabel>
       <NumberField

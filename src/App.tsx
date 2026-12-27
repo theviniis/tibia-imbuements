@@ -17,6 +17,7 @@ import { ImbuementSettings } from './components/imbuement-calculator/imbuement-s
 import { useBudgetStore } from './budget-store'
 import { TooltipProvider } from './components/ui/tooltip'
 import { Toaster } from './components/ui/sonner'
+import { ShoppingListResume } from './components/shopping-list-resume/shopping-list-resume'
 
 const entries = new Map<string, Imbuement>(
   catalog.entries.map((entry) => [entry.id, entry]),
@@ -57,8 +58,12 @@ export default function App() {
             >
               <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
                 <CalculatorTable rows={rows} totals={totals} />
-
-                {!!rows.length && <ShoppingList totals={totals} />}
+                {!!rows.length && (
+                  <div className="grid items-stretch gap-3 md:grid-cols-[1fr_max-content]">
+                    <ShoppingListResume totals={totals} />
+                    <ShoppingList totals={totals} />
+                  </div>
+                )}
               </div>
               {!!ingredientGroups.length && (
                 <IngredientPrices groups={ingredientGroups} />

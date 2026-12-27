@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 89 89" role="img" aria-label="Ingredientes únicos">
+  <rect x="21.2" y="24.4" width="82.8" height="76.1" rx="11"
+        fill="var(--imbuement-icon-background, #707d9b)"
+        stroke="var(--imbuement-icon-border, #262522)" stroke-width="4.4"/>
+  <g stroke="#262522" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M33 68 62.6 53 92.2 68v8L62.6 91 33 76Z" fill="#a7adbd"/>
+    <path d="M33 56 62.6 41 92.2 56v8L62.6 79 33 64Z" fill="#c7cbd8"/>
+    <path d="M33 49 62.6 34 92.2 49 62.6 64Z" fill="#e1e3ec"/>
+  </g>
+</svg>

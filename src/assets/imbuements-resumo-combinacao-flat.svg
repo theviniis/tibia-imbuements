@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 89 89" role="img" aria-label="Resumo da combinação da lista de compras">
+  <rect x="21.2" y="24.4" width="82.8" height="76.1" rx="11"
+        fill="var(--imbuement-icon-background, #707d9b)"
+        stroke="var(--imbuement-icon-border, #262522)" stroke-width="4.4"/>
+  <rect x="37.5" y="35" width="50.2" height="55" rx="7"
+        fill="#e1e3ec" stroke="#262522" stroke-width="3.6"/>
+  <path d="M46 45h26 M46 52h17" fill="none" stroke="#262522"
+        stroke-width="3.2" stroke-linecap="round"/>
+  <g stroke="#262522" stroke-width="2.8" stroke-linejoin="round">
+    <rect x="46" y="68" width="9" height="12" rx="2" fill="#a6bd4a"/>
+    <rect x="58" y="60" width="9" height="20" rx="2" fill="#ffc400"/>
+    <rect x="70" y="65" width="9" height="15" rx="2" fill="#e84d37"/>
+  </g>
+</svg>

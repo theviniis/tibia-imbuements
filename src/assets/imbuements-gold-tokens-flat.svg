@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 89 89" role="img" aria-label="Total de Gold Tokens">
+  <rect x="21.2" y="24.4" width="82.8" height="76.1" rx="11"
+        fill="var(--imbuement-icon-background, #707d9b)"
+        stroke="var(--imbuement-icon-border, #262522)" stroke-width="4.4"/>
+  <g stroke="#262522" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M58 34q4.6-4.5 9.2 0l23.6 23.6q4.8 4.9 0 9.8L67.2 91q-4.6 4.5-9.2 0L34.4 67.4q-4.8-4.9 0-9.8Z" fill="#ffc400"/>
+    <path d="M62.6 43 79 62.5 62.6 82 46.2 62.5Z" fill="#ffdd64"/>
+    <path d="M62.6 43 79 62.5 62.6 82Z" fill="#c88b17" stroke="none"/>
+    <path d="M62.6 44v37" fill="none" stroke="#8d540e" stroke-width="2.6"/>
+  </g>
+</svg>

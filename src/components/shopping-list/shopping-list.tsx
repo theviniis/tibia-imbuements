@@ -74,11 +74,15 @@ export function ShoppingList({
         ]
 
   return (
-    <Card role="region" aria-labelledby={titleId} className="min-w-0">
+    <Card
+      role="region"
+      aria-labelledby={titleId}
+      className="min-w-0 md:max-w-110"
+    >
       <CardHeader className="flex flex-wrap items-center justify-between gap-2">
         <CardTitle className="flex items-center gap-2">
           <SummaryIcon size="small" icon={BuyList} background={false} />
-          <h2 id={titleId}>Lista de compras da melhor combinação</h2>
+          <h2 id={titleId}>Melhor combinação</h2>
         </CardTitle>
         {items && (
           <ClipboardButton
