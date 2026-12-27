@@ -10,18 +10,16 @@ import {
 } from '@/components/ui/number-field'
 import { TableCell, TableRow } from '@/components/ui/table'
 import { tiers, type QuoteRow } from '@/budget'
+import { maxOrderQuantity } from '@/budget-store'
 import { gold, sprite } from '@/lib/utils'
 import { CostCell } from './cost-cell'
 
-function isValidQuantity(
-  quantity: number | null,
-  max: number,
-): quantity is number {
+function isValidQuantity(quantity: number | null): quantity is number {
   return (
     quantity !== null &&
     Number.isInteger(quantity) &&
     quantity >= 1 &&
-    quantity <= max
+    quantity <= maxOrderQuantity
   )
 }
 
@@ -29,12 +27,10 @@ function OrderQuantity({
   label,
   value,
   onChange,
-  max,
 }: {
   label: string
   value: number
   onChange: (value: number) => void
-  max: number
 }) {
   const id = useId()
   const [resetCount, setResetCount] = useState(0)
@@ -45,16 +41,15 @@ function OrderQuantity({
       id={id}
       className="mx-auto w-20"
       min={1}
-      max={max}
+      max={maxOrderQuantity}
       locale="en-US"
       value={value}
       allowOutOfRange
       onValueChange={(quantity) => {
-        if (isValidQuantity(quantity, max) && quantity !== value)
-          onChange(quantity)
+        if (isValidQuantity(quantity) && quantity !== value) onChange(quantity)
       }}
       onValueCommitted={(quantity) => {
-        if (!isValidQuantity(quantity, max)) setResetCount((count) => count + 1)
+        if (!isValidQuantity(quantity)) setResetCount((count) => count + 1)
       }}
     >
       <NumberFieldGroup>
@@ -69,14 +64,12 @@ export function CalculatorTableRow({
   previousWinners,
   nextWinners,
   onQuantityChange,
-  maxQuantity,
   onRemove,
 }: {
   row: QuoteRow
   previousWinners?: QuoteRow['winners']
   nextWinners?: QuoteRow['winners']
   onQuantityChange: (quantity: number) => void
-  maxQuantity: number
   onRemove: (trigger: HTMLButtonElement) => void
 }) {
   const name = row.entry?.name ?? row.id
@@ -87,7 +80,6 @@ export function CalculatorTableRow({
         <OrderQuantity
           label={`Quantidade de ${name} ${row.tier}`}
           value={row.quantity}
-          max={Math.max(row.quantity, maxQuantity)}
           onChange={onQuantityChange}
         />
       </TableCell>

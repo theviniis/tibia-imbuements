@@ -16,7 +16,6 @@ import {
 } from '@/components/ui/table'
 import { strategies, type QuoteRow, type summarize } from '@/budget'
 import { useBudgetStore } from '@/budget-store'
-import { exceededImbuementLimits, remainingQuantity } from '@/imbuement-limits'
 import { CalculatorTableFooter } from './calculator-table-footer'
 import { CalculatorTableRow } from './calculator-table-row'
 import { ConfirmRemovalDialog } from './confirm-removal-dialog'
@@ -113,7 +112,6 @@ export function CalculatorTable({
       ({ strategy, cost }) => strategy !== 0 && cost.status !== 'unavailable',
     ),
   )
-  const exceeded = exceededImbuementLimits(rows)
 
   function confirmRemoval() {
     if (!pendingRemoval) return
@@ -135,7 +133,7 @@ export function CalculatorTable({
             toast.dismiss(toastId)
             if (!restoreOrder(removed)) {
               toast.warning(
-                'A reversão não foi aplicada porque o nível já existe ou o limite foi atingido.',
+                'A reversão não foi aplicada porque o nível já existe.',
               )
             }
           }}
@@ -155,12 +153,6 @@ export function CalculatorTable({
         </CardTitle>
       </CardHeader>
       <CardContent className="flex min-w-0 flex-col gap-2">
-        {exceeded.length > 0 && (
-          <p role="alert" className="text-destructive text-sm">
-            Há imbuements acima do limite de quantidade. Reduza as quantidades
-            ou remova linhas para corrigir o orçamento.
-          </p>
-        )}
         {rows.length > 0 && (
           <p className="text-muted-foreground text-xs min-[52rem]:hidden">
             Deslize a tabela para ver todas as opções de custo.
@@ -236,7 +228,6 @@ export function CalculatorTable({
                 row={row}
                 previousWinners={visibleRows[index - 1]?.winners}
                 nextWinners={visibleRows[index + 1]?.winners}
-                maxQuantity={remainingQuantity(rows, row.id, row.tier)}
                 onQuantityChange={(quantity) => {
                   const error = changeOrder(row, quantity)
                   if (error) toast.warning(error)

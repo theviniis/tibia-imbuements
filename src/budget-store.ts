@@ -1,6 +1,5 @@
 import { create } from 'zustand'
 import { readBudget, saveBudget, type Budget, type Order } from './budget.ts'
-import { imbuementLimit, remainingQuantity } from './imbuement-limits.ts'
 
 export const maxOrderQuantity = 999
 
@@ -36,18 +35,16 @@ export const useBudgetStore = create<BudgetStore>()((set, get) => ({
     }),
   addOrder: ({ id, tier, quantity, tokenPrice, includeApplicationFee }) => {
     const { budget } = get()
-    if (imbuementLimit(id) === undefined)
-      return 'Este imbuement não possui limite definido.'
     if (!Number.isInteger(quantity) || quantity < 1)
       return 'Informe uma quantidade válida.'
     const existing = budget.orders.find(
       (order) => order.id === id && order.tier === tier,
     )
-    const remaining = remainingQuantity(budget.orders, id)
+    const remaining = maxOrderQuantity - (existing?.quantity ?? 0)
     if (quantity > remaining) {
-      return remaining === 0
-        ? 'Este imbuement já atingiu o limite de quantidade.'
-        : `Você ainda pode adicionar ${remaining} deste imbuement.`
+      return remaining <= 0
+        ? 'Este imbuement já atingiu o limite de 999 para o nível selecionado.'
+        : `Você ainda pode adicionar ${remaining} para este imbuement e nível.`
     }
 
     set({
@@ -78,13 +75,6 @@ export const useBudgetStore = create<BudgetStore>()((set, get) => ({
       (order) => order.id === id && order.tier === tier,
     )
     if (!existing) return 'Este imbuement não está no orçamento.'
-    // Allow older budgets above the limit to be reduced without losing data.
-    if (
-      quantity > existing.quantity &&
-      quantity > remainingQuantity(budget.orders, id, tier)
-    ) {
-      return 'A quantidade excede o limite deste imbuement.'
-    }
     set(({ budget }) => ({
       budget: {
         ...budget,
@@ -117,12 +107,6 @@ export const useBudgetStore = create<BudgetStore>()((set, get) => ({
       budget.orders.some(
         (current) => current.id === order.id && current.tier === order.tier,
       )
-    ) {
-      return false
-    }
-    if (
-      imbuementLimit(order.id) !== undefined &&
-      order.quantity > remainingQuantity(budget.orders, order.id)
     ) {
       return false
     }
