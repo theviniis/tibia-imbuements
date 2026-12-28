@@ -5,16 +5,20 @@ import type { ComponentProps, ComponentType } from 'react'
 const summaryIconVariants = cva('block shrink-0', {
   variants: {
     size: {
-      default: 'size-16',
+      default: 'size-14',
       medium: 'size-12',
-      small: 'size-6',
+      small: 'size-5',
     },
     background: {
-      true: '[--imbuement-icon-background:var(--secondary)] [--imbuement-icon-border:var(--background)]',
-      false:
-        '[--imbuement-icon-background:transparent] [--imbuement-icon-border:none]',
+      true: 'rounded-md bg-secondary',
+      false: '',
     },
   },
+  compoundVariants: [
+    { background: true, size: 'small', className: 'p-0.5' },
+    { background: true, size: 'medium', className: 'p-1.5' },
+    { background: true, size: 'default', className: 'p-2' },
+  ],
   defaultVariants: {
     size: 'default',
     background: true,
@@ -40,7 +44,7 @@ function SummaryIcon({
 }
 
 const Cell = ({ className, ...props }: ComponentProps<'div'>) => (
-  <div className={cn('flex items-start gap-2', className)} {...props} />
+  <div className={cn('flex items-center gap-2', className)} {...props} />
 )
 
 const Label = ({ className, ...props }: ComponentProps<'dt'>) => {

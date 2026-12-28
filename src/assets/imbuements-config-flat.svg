@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 89 89" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="27.875 30.25 69.25 69.25" role="img" aria-labelledby="title">
   <title id="title">Configuração dos Imbuements</title>
-  <rect x="21.2" y="24.4" width="82.8" height="76.1" rx="11"
-        fill="var(--imbuement-icon-background, #707d9b)" stroke="var(--imbuement-icon-border, #262522)" stroke-width="4.4"/>
   <g stroke="#262522" stroke-width="3.1">
     <g fill="#b3b6c1">
       <rect x="30" y="39.5" width="65" height="9" rx="4.5"/>
