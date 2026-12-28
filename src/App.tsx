@@ -17,7 +17,6 @@ import { ImbuementSettings } from './components/imbuement-calculator/imbuement-s
 import { useBudgetStore } from './budget-store'
 import { TooltipProvider } from './components/ui/tooltip'
 import { Toaster } from './components/ui/sonner'
-import { ShoppingListResume } from './components/shopping-list-resume/shopping-list-resume'
 
 const entries = new Map<string, Imbuement>(
   catalog.entries.map((entry) => [entry.id, entry]),
@@ -39,35 +38,32 @@ export default function App() {
   return (
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <TooltipProvider>
+        <Header />
         <main className="min-h-dvh px-4 py-3 sm:py-6">
           <div className="mx-auto flex max-w-384 flex-col gap-3 sm:gap-4">
-            <Header />
-            <ImbuementSettings />
-            {!!rows.length && (
-              <ImbuementResume
-                totals={totals}
-                applicationFee={applicationFee}
-              />
-            )}
             <div
               className={
                 ingredientGroups.length
-                  ? 'grid items-start gap-3 sm:gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]'
+                  ? 'grid items-start gap-3 sm:gap-4 xl:grid-cols-[minmax(0,1fr)_28rem]'
                   : 'grid min-w-0'
               }
             >
               <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
-                <CalculatorTable rows={rows} totals={totals} />
+                <ImbuementSettings />
                 {!!rows.length && (
-                  <div className="grid items-stretch gap-3 md:grid-cols-[1fr_max-content]">
-                    <ShoppingListResume totals={totals} />
-                    <ShoppingList totals={totals} />
-                  </div>
+                  <ImbuementResume
+                    totals={totals}
+                    applicationFee={applicationFee}
+                  />
                 )}
+                <CalculatorTable rows={rows} totals={totals} />
               </div>
-              {!!ingredientGroups.length && (
-                <IngredientPrices groups={ingredientGroups} />
-              )}
+              <aside className="grid gap-3 xl:sticky xl:top-3 xl:max-h-[calc(100dvh-1.5rem)] xl:[scrollbar-width:none] xl:overflow-y-auto xl:overscroll-y-contain xl:[&::-webkit-scrollbar]:hidden">
+                {!!ingredientGroups.length && (
+                  <IngredientPrices groups={ingredientGroups} />
+                )}
+                {!!rows.length && <ShoppingList totals={totals} />}
+              </aside>
             </div>
           </div>
         </main>

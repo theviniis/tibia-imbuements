@@ -7,7 +7,7 @@ import type { summarize } from '@/budget'
 import { format, gold } from '@/lib/utils'
 import { SummaryIcon } from '../imbuement-resume/table-cell'
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
-import { ShippingListResumeBestCombination } from './best-combination'
+// import { ShippingListResumeBestCombination } from './best-combination'
 import { ShoppingListResumeCardItem } from './shopping-list-resume-card-item'
 
 export const ShoppingListResume = ({
@@ -20,8 +20,8 @@ export const ShoppingListResume = ({
 }) => {
   const { best, bestItems, bestTokens, provisional } = totals
   const totalItems = bestItems?.reduce((sum, item) => sum + item.quantity, 0)
-  const combinationVariant =
-    best === null ? 'destructive' : provisional ? 'warning' : 'best_combination'
+  // const combinationVariant =
+  //   best === null ? 'destructive' : provisional ? 'warning' : 'best_combination'
 
   return (
     <Card>
@@ -32,12 +32,12 @@ export const ShoppingListResume = ({
             icon={CombinationSummaryIcon}
             background={false}
           />
-          Resumo da combinação
+          <h2>Resumo da combinação</h2>
         </CardTitle>
       </CardHeader>
-      <CardContent className="flex flex-1 flex-col gap-3">
-        <ShippingListResumeBestCombination variant={combinationVariant} />
-        <div className="grid flex-1 gap-3 md:grid-cols-2">
+      <CardContent className="flex flex-col gap-3">
+        {/* <ShippingListResumeBestCombination variant={combinationVariant} /> */}
+        <div className="grid gap-3 md:grid-cols-2">
           <ShoppingListResumeCardItem>
             <ShoppingListResumeCardItem.Icon icon={GoldTokensIcon} />
             <ShoppingListResumeCardItem.Content>

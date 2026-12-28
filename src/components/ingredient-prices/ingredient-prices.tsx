@@ -145,8 +145,8 @@ export function IngredientPrices({ groups }: { groups: IngredientGroups }) {
   const filteredGroups = filterIngredientGroups(groups, term)
 
   return (
-    <aside aria-labelledby={titleId} className="min-w-0 xl:sticky xl:top-6">
-      <Card className="xl:max-h-[calc(100dvh-3rem)]">
+    <div aria-labelledby={titleId} className="min-w-0">
+      <Card>
         <CardHeader className="shrink-0">
           <CardTitle className="flex items-center gap-2">
             <SummaryIcon size="small" icon={ItemsPrice} background={false} />
@@ -165,7 +165,7 @@ export function IngredientPrices({ groups }: { groups: IngredientGroups }) {
           />
         </CardHeader>
         <CardContent
-          className="flex min-h-0 flex-col gap-3 xl:overflow-y-auto"
+          className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3"
           role="region"
           aria-label="Lista de ingredientes"
           tabIndex={0}
@@ -180,6 +180,6 @@ export function IngredientPrices({ groups }: { groups: IngredientGroups }) {
           ))}
         </CardContent>
       </Card>
-    </aside>
+    </div>
   )
 }
